@@ -909,6 +909,84 @@ index 0000000..f0b3786
 +#ifdef __cplusplus
 +}
 +#endif
+diff --git a/main/boards/zhishi-s3-eink/zs_diag.c b/main/boards/zhishi-s3-eink/zs_diag.c
+new file mode 100644
+index 0000000..a3b3328
+--- /dev/null
++++ b/main/boards/zhishi-s3-eink/zs_diag.c
+@@ -0,0 +1,72 @@
++// 睡眠底电流诊断（只在临时诊断固件里编译：定义 ZS_SLEEP_DIAG）。
++// 每按一次设置键换一种方案（累加），屏上显示方案号；不定时唤醒，万用表读稳定底电流。插着 USB 时保持唤醒，方便重新烧录。
++#ifdef ZS_SLEEP_DIAG
++#include <stdio.h>
++#include "zs_pins.h"
++#include "zs_epd.h"
++#include "zs_gfx.h"
++#include "driver/gpio.h"
++#include "esp_sleep.h"
++#include "esp_attr.h"
++#include "esp_log.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++
++RTC_DATA_ATTR static uint32_t d_magic, d_var;
++static uint8_t fb[EPD_W / 8 * EPD_H];
++static const char *DESC[] = {
++    "0 基线：与正式版相同（只是不定时唤醒）",
++    "1 + 引脚全部设为输入、不上下拉",
++    "2 + 关闭 Flash/PSRAM 电源（VDD_SPI）",
++    "3 + 不用 USB 插入唤醒，关 RTC 外设电源",
++};
++
++static void pins_float(void)
++{
++    const int in_float[] = {47, 48, PIN_EPD_SCK, PIN_EPD_MOSI, PIN_EPD_DC, PIN_EPD_CS, PIN_EPD_RST, PIN_EPD_BUSY, 9};
++    const int in_pd[] = {38, 39, 40, 10, 11, 12};
++    for (int i = 0; i < sizeof in_float / sizeof *in_float; i++) {
++        gpio_reset_pin(in_float[i]);
++        gpio_set_direction(in_float[i], GPIO_MODE_INPUT);
++        gpio_set_pull_mode(in_float[i], GPIO_FLOATING);
++    }
++    for (int i = 0; i < sizeof in_pd / sizeof *in_pd; i++) {
++        gpio_reset_pin(in_pd[i]);
++        gpio_set_direction(in_pd[i], GPIO_MODE_INPUT);
++        gpio_set_pull_mode(in_pd[i], GPIO_PULLDOWN_ONLY);
++    }
++}
++
++void zs_sleep_diag(void)
++{
++    esp_sleep_wakeup_cause_t c = esp_sleep_get_wakeup_cause();
++    if (d_magic != 0xD1A60001u) { d_magic = 0xD1A60001u; d_var = 0; }
++    else if (c == ESP_SLEEP_WAKEUP_EXT1 && gpio_get_level(PIN_VBUS_DET) == 0) d_var = (d_var + 1) % 4;
++    gpio_config_t io = {.pin_bit_mask = (1ULL << PIN_VBUS_DET) | (1ULL << PIN_KEY_SET), .mode = GPIO_MODE_INPUT};
++    gpio_config(&io);
++
++    epd_init_bus();
++    gfx_clear(fb);
++    char b[64];
++    snprintf(b, sizeof b, "睡眠诊断  方案 %lu", (unsigned long)d_var);
++    gfx_text(fb, &font_s, 200, 70, b, 1);
++    gfx_text(fb, &font_od, 200, 120, DESC[d_var], 1);
++    gfx_text(fb, &font_od, 200, 180, "拔掉 USB，等 10 秒后读万用表", 1);
++    gfx_text(fb, &font_od, 200, 215, "按设置键换下一个方案", 1);
++    gfx_text(fb, &font_od, 200, 250, "插着 USB 时不睡（方便重新烧录）", 1);
++    epd_full(fb);
++    epd_sleep();
++
++    while (gpio_get_level(PIN_VBUS_DET)) vTaskDelay(pdMS_TO_TICKS(200));   // 插着 USB：不睡
++    vTaskDelay(pdMS_TO_TICKS(300));
++    while (gpio_get_level(PIN_KEY_SET) == 0) vTaskDelay(pdMS_TO_TICKS(20));
++
++    if (d_var >= 1) pins_float();
++    if (d_var >= 2) esp_sleep_pd_config(ESP_PD_DOMAIN_VDDSDIO, ESP_PD_OPTION_OFF);
++    esp_sleep_enable_ext1_wakeup_io(1ULL << PIN_KEY_SET, ESP_EXT1_WAKEUP_ANY_LOW);
++    if (d_var >= 3) esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_OFF);
++    else esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);
++    ESP_LOGI("diag", "方案 %lu 进入深睡", (unsigned long)d_var);
++    esp_deep_sleep_start();
++}
++#endif
 diff --git a/main/boards/zhishi-s3-eink/zs_epd.c b/main/boards/zhishi-s3-eink/zs_epd.c
 new file mode 100644
 index 0000000..1c15501
