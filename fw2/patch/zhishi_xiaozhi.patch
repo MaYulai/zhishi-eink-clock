@@ -912,10 +912,10 @@ index 0000000..f0b3786
 +#endif
 diff --git a/main/boards/zhishi-s3-eink/zs_diag.c b/main/boards/zhishi-s3-eink/zs_diag.c
 new file mode 100644
-index 0000000..64809a2
+index 0000000..bd63774
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_diag.c
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,85 @@
 +// 睡眠底电流诊断（只在临时诊断固件里编译：定义 ZS_SLEEP_DIAG）。
 +// 每按一次设置键换一种方案（累加），屏上显示方案号；不定时唤醒，万用表读稳定底电流。插着 USB 时保持唤醒，方便重新烧录。
 +#ifdef ZS_SLEEP_DIAG
@@ -934,14 +934,17 @@ index 0000000..64809a2
 +RTC_DATA_ATTR static uint32_t d_magic, d_var;
 +static uint8_t fb[EPD_W / 8 * EPD_H];
 +#include "driver/rtc_io.h"
-+#define NV 6
++#include "zs_sensors.h"
++#define NV 8
 +static const char *DESC[NV] = {
-+    "0 全刷 + 屏深睡模式1（=上次的方案0）",
-+    "1 局刷 + 屏深睡模式1（=正式版）",
-+    "2 全刷 + 屏深睡模式2",
-+    "3 局刷 + 屏深睡模式2",
-+    "4 全刷 + 模式1 + 复位脚保持低",
-+    "5 局刷 + 模式2 + 复位脚保持低",
++    "0 基线：局刷+屏模式2（上次0.02）",
++    "1 基线 + 读温湿度 SHT40",
++    "2 基线 + 读电池电压 ADC",
++    "3 基线 + 读片内温度后关掉",
++    "4 基线 + 读片内温度不关",
++    "5 基线 + 三个键都能唤醒",
++    "6 基线 + 定时唤醒(10分钟)",
++    "7 全部（=正式版睡前状态）",
 +};
 +
 +void zs_sleep_diag(void)
@@ -949,18 +952,21 @@ index 0000000..64809a2
 +    esp_sleep_wakeup_cause_t c = esp_sleep_get_wakeup_cause();
 +    rtc_gpio_hold_dis(PIN_EPD_RST);
 +    rtc_gpio_deinit(PIN_EPD_RST);
-+    if (d_magic != 0xD1A60002u) { d_magic = 0xD1A60002u; d_var = 0; }
++    if (d_magic != 0xD1A60003u) { d_magic = 0xD1A60003u; d_var = 0; }
 +    else if (c == ESP_SLEEP_WAKEUP_EXT1 && gpio_get_level(PIN_VBUS_DET) == 0) d_var = (d_var + 1) % NV;
 +    gpio_config_t io = {.pin_bit_mask = (1ULL << PIN_VBUS_DET) | (1ULL << PIN_KEY_SET), .mode = GPIO_MODE_INPUT};
 +    gpio_config(&io);
-+    bool partial = d_var == 1 || d_var == 3 || d_var == 5;
-+    bool mode2 = d_var == 2 || d_var == 3 || d_var == 5;
-+    bool rst_low = d_var >= 4;
++    bool partial = true, mode2 = true, rst_low = false;
++    unsigned v = d_var;
++    float tt = 0, rh = 0;
++    if (v == 1 || v == 7) sht40_read(&tt, &rh);
++    if (v == 2 || v == 7) vbat_read();
++    if (v == 3 || v == 4 || v == 7) chip_temp_read();
 +
 +    epd_init_bus();
 +    gfx_clear(fb);
 +    char b[64];
-+    snprintf(b, sizeof b, "睡眠诊断2  方案 %lu", (unsigned long)d_var);
++    snprintf(b, sizeof b, "睡眠诊断3  方案 %lu", (unsigned long)d_var);
 +    gfx_text(fb, &font_s, 200, 70, b, 1);
 +    gfx_text(fb, &font_od, 200, 120, DESC[d_var], 1);
 +    gfx_text(fb, &font_od, 200, 180, "拔掉 USB，等 10 秒后读万用表", 1);
@@ -985,7 +991,11 @@ index 0000000..64809a2
 +        rtc_gpio_set_level(PIN_EPD_RST, 0);
 +        rtc_gpio_hold_en(PIN_EPD_RST);
 +    }
-+    esp_sleep_enable_ext1_wakeup_io(1ULL << PIN_KEY_SET, ESP_EXT1_WAKEUP_ANY_LOW);
++    if (v == 3 || v == 7) zs_sleep_prepare();
++    uint64_t km = 1ULL << PIN_KEY_SET;
++    if (v == 5 || v == 7) km |= (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK);
++    if (v == 6 || v == 7) esp_sleep_enable_timer_wakeup(600 * 1000000ULL);
++    esp_sleep_enable_ext1_wakeup_io(km, ESP_EXT1_WAKEUP_ANY_LOW);
 +    esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);
 +    ESP_LOGI("diag", "方案 %lu 进入深睡", (unsigned long)d_var);
 +    esp_deep_sleep_start();
@@ -14787,10 +14797,10 @@ index 0000000..dff4bad
 +int vbat_level(float v);                    // 0~4 格
 diff --git a/main/boards/zhishi-s3-eink/zs_ui.c b/main/boards/zhishi-s3-eink/zs_ui.c
 new file mode 100644
-index 0000000..b52fae6
+index 0000000..7f4133f
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_ui.c
-@@ -0,0 +1,153 @@
+@@ -0,0 +1,147 @@
 +// 屏幕布局（400x300），与效果图 v3 一致：日期/图标 | 大时间 | 室内温度 · 湿度（下方小字为今天室外 最低~最高）
 +#include <math.h>
 +#include <string.h>
@@ -14859,24 +14869,18 @@ index 0000000..b52fae6
 +    gfx_circle(fb, x + 8, y + 18, 8, 1, 0);     // 下部圆肚
 +}
 +
-+// “北京今日 0~7°C”：城市名太长放不下时先去掉“今日”，再把城市截到 2 个字；没定位到城市就写“今日”
-+static void od_label(char *m, int cap, const ui_state_t *s, const char *rng, int maxw)
++// 底行中间的地名：没定位到写“室外”；太长（>4 个字）截到 4 个字，免得压到两边的数字
++static void od_city(char *m, int cap, const ui_state_t *s)
 +{
-+    char c[24];
-+    snprintf(c, sizeof c, "%s", s->city);
-+    snprintf(m, cap, "%s今日 %s", c, rng);
-+    if (gfx_text_width(&font_od, m) <= maxw) return;
-+    if (c[0]) snprintf(m, cap, "%s %s", c, rng);
-+    if (gfx_text_width(&font_od, m) <= maxw) return;
-+    if (strlen(c) > 6) c[6] = 0;               // UTF-8 中文 3 字节/字 → 2 个字
-+    snprintf(m, cap, "%s %s", c, rng);
++    snprintf(m, cap, "%s", s->city[0] ? s->city : "室外");
++    while (gfx_text_width(&font_od, m) > 76 && strlen(m) > 6) m[strlen(m) - 3] = 0;   // UTF-8 中文 3 字节/字
 +}
 +
 +static void cell(uint8_t *fb, int x0, int x1, const char *val, const char *unit, const char *mm)
 +{
 +    gfx_text(fb, &font_mid, x0 + 26, 256, val, 0);
 +    gfx_text(fb, &font_unit, x1, 204, unit, 2);
-+    gfx_text(fb, &font_od, (x0 + x1) / 2, 291, mm, 1);   // “北京今日 …”在本栏居中，18px
++    gfx_text(fb, &font_od, (x0 + x1) / 2, 291, mm, 1);   // 室外范围，在本栏居中，18px
 +}
 +
 +void ui_draw(uint8_t *fb, const ui_state_t *s)
@@ -14927,22 +14931,22 @@ index 0000000..b52fae6
 +    gfx_text(fb, &font_time, 200, 152, b, 1);
 +
 +    gfx_rect(fb, 16, 166, 368, 3, 1);
-+    gfx_rect(fb, 199, 180, 2, 110, 1);
++    gfx_rect(fb, 199, 180, 2, 82, 1);          // 竖线收到 262，底下中间留给地名
++    od_city(m, sizeof m, s);
++    gfx_text(fb, &font_od, 200, 291, m, 1);
 +
 +    // 温度
 +    icon_thermo(fb, 18, 182);
 +    if (s->sensor_ok) snprintf(b, sizeof b, "%.1f", conv(s->t, s->unit_f)); else snprintf(b, sizeof b, "--.-");
 +    char rng[24];
 +    if (s->od_ok) snprintf(rng, sizeof rng, "%d~%d%s", (int)lroundf(conv(s->tmin, s->unit_f)), (int)lroundf(conv(s->tmax, s->unit_f)), s->unit_f ? "°F" : "°C");
-+    od_label(m, sizeof m, s, s->od_ok ? rng : "--", 168);
-+    cell(fb, 20, 190, b, s->unit_f ? "°F" : "°C", m);
++    cell(fb, 20, 190, b, s->unit_f ? "°F" : "°C", s->od_ok ? rng : "--");
 +
 +    // 湿度
 +    icon_drop(fb, 216, 182);
 +    if (s->sensor_ok) snprintf(b, sizeof b, "%.0f", s->rh); else snprintf(b, sizeof b, "--");
 +    if (s->od_ok) snprintf(rng, sizeof rng, "%d~%d%%", (int)lroundf(s->hmin), (int)lroundf(s->hmax));
-+    od_label(m, sizeof m, s, s->od_ok ? rng : "--", 168);
-+    cell(fb, 216, 386, b, "%RH", m);
++    cell(fb, 216, 386, b, "%RH", s->od_ok ? rng : "--");
 +}
 diff --git a/main/boards/zhishi-s3-eink/zs_ui.h b/main/boards/zhishi-s3-eink/zs_ui.h
 new file mode 100644
