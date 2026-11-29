@@ -586,10 +586,10 @@ index 0000000..be06149
 +DECLARE_BOARD(ZhishiBoard);
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.c b/main/boards/zhishi-s3-eink/zs_clock.c
 new file mode 100644
-index 0000000..3fa4f1b
+index 0000000..880fa59
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.c
-@@ -0,0 +1,280 @@
+@@ -0,0 +1,281 @@
 +// 知时 V2 时钟快速路径：电池供电时，每分钟由 RTC 定时器唤醒 → 读 SHT40 → 局刷 → 深睡，约 1 秒内完成，
 +// 不连 WiFi、不初始化音频。整点全刷一次防残影。时间由小智启动时从服务器同步（外部 32.768k 晶振计时）。
 +// 按键：设置键 短按=启动小智（顺便对时），长按 3 秒=小智配网；切换键 短按=℃/℉，长按 2 秒=12/24 小时制；
@@ -789,6 +789,7 @@ index 0000000..3fa4f1b
 +    // 电量耗尽（屏上已是“电量不足”页）：不再定时唤醒，只等插 USB / 按键，避免反复启动把电池放坏
 +    if (!zs_vbus_present() && vbat_read() > 1.0f && vbat_read() < VBAT_EMPTY) ESP_LOGW(TAG, "电量耗尽，停止定时唤醒");
 +    else esp_sleep_enable_timer_wakeup(us);
++    zs_sleep_prepare();
 +    esp_sleep_enable_ext1_wakeup_io((1ULL << PIN_KEY_SET) | (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK),
 +                                    ESP_EXT1_WAKEUP_ANY_LOW);
 +    esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);     // 插上 USB 立刻醒来进入唤醒词模式
@@ -14642,10 +14643,10 @@ index 0000000..7be4577
 +#define EPD_H 300
 diff --git a/main/boards/zhishi-s3-eink/zs_sensors.c b/main/boards/zhishi-s3-eink/zs_sensors.c
 new file mode 100644
-index 0000000..80a39f4
+index 0000000..d434d2c
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_sensors.c
-@@ -0,0 +1,106 @@
+@@ -0,0 +1,124 @@
 +#include "zs_sensors.h"
 +#include "zs_pins.h"
 +#include "driver/i2c_master.h"
@@ -14708,18 +14709,36 @@ index 0000000..80a39f4
 +    return ok;
 +}
 +
++static temperature_sensor_handle_t s_tsens;
++static bool s_tsens_tried;
++
 +// ESP32-S3 片内温度（板子自热程度，用于以后做动态补偿标定）。失败返回 -100
 +float chip_temp_read(void)
 +{
-+    static temperature_sensor_handle_t h;
-+    static bool tried;
-+    if (!tried) {
-+        tried = true;
++    if (!s_tsens_tried) {
++        s_tsens_tried = true;
 +        temperature_sensor_config_t c = TEMPERATURE_SENSOR_CONFIG_DEFAULT(-10, 80);
-+        if (temperature_sensor_install(&c, &h) != ESP_OK || temperature_sensor_enable(h) != ESP_OK) h = NULL;
++        if (temperature_sensor_install(&c, &s_tsens) != ESP_OK || temperature_sensor_enable(s_tsens) != ESP_OK) s_tsens = NULL;
 +    }
++    temperature_sensor_handle_t h = s_tsens;
 +    float t;
 +    return h && temperature_sensor_get_celsius(h, &t) == ESP_OK ? t : -100.0f;
++}
++
++// 进深睡前清理：片内温度传感器在 RTC 外设电源域，开着会一直耗电；
++// 麦克风 / I2S 引脚放开并下拉——PDM 时钟脚若停在高电平，会经 ESD 二极管给已断电的麦克风倒灌供电。
++void zs_sleep_prepare(void)
++{
++    if (s_tsens) { temperature_sensor_disable(s_tsens); temperature_sensor_uninstall(s_tsens); s_tsens = NULL; s_tsens_tried = false; }
++    const int pd[] = {38, 39, 40, 10, 11, 12};          // MIC_PWR / PDM CLK / PDM DIN / I2S BCLK / LRCK / DOUT
++    for (int i = 0; i < 6; i++) {
++        gpio_reset_pin(pd[i]);
++        gpio_set_direction(pd[i], GPIO_MODE_INPUT);
++        gpio_set_pull_mode(pd[i], GPIO_PULLDOWN_ONLY);
++    }
++    gpio_reset_pin(9);                                   // AMP_SD：板上 100k 下拉保持关断
++    gpio_set_direction(9, GPIO_MODE_INPUT);
++    gpio_set_pull_mode(9, GPIO_PULLDOWN_ONLY);
 +}
 +
 +float vbat_read(void)
@@ -14754,16 +14773,17 @@ index 0000000..80a39f4
 +}
 diff --git a/main/boards/zhishi-s3-eink/zs_sensors.h b/main/boards/zhishi-s3-eink/zs_sensors.h
 new file mode 100644
-index 0000000..f062139
+index 0000000..dff4bad
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_sensors.h
-@@ -0,0 +1,7 @@
+@@ -0,0 +1,8 @@
 +#pragma once
 +#include <stdbool.h>
 +
 +bool sht40_read(float *t_c, float *rh);   // 高精度测量，约 9 ms
-+float vbat_read(void);
-+float chip_temp_read(void);   // 片内温度 ℃，失败 -100                      // 电池电压 V
++float vbat_read(void);                      // 电池电压 V
++float chip_temp_read(void);                 // 片内温度 ℃，失败 -100
++void zs_sleep_prepare(void);                // 进深睡前关温度传感器、放开麦克风/I2S 引脚
 +int vbat_level(float v);                    // 0~4 格
 diff --git a/main/boards/zhishi-s3-eink/zs_ui.c b/main/boards/zhishi-s3-eink/zs_ui.c
 new file mode 100644
