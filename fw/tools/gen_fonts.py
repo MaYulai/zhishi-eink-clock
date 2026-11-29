@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MAIN = os.path.join(HERE, "..", "main")
 WINF = "C:/Windows/Fonts/"
 
-CJK = "室外月日周一二三四五六最高低上午下配网模式请用手机连接热点浏览器打开同步时间失败成功长按设置键正在中电量不足充"
+CJK = "未已对年保存退出室外月日周一二三四五六最高低上午下配网模式请用手机连接热点浏览器打开同步时间失败成功长按设置键正在中电量不足充"
 ASCII = "".join(chr(c) for c in range(32, 127))
 GB1 = "".join(bytes([a, b]).decode("gb2312") for a in range(0xB0, 0xD8) for b in range(0xA1, 0xFF)
               if not (a == 0xD7 and b > 0xF9))   # GB2312 一级汉字 B0A1~D7F9
@@ -27,11 +27,12 @@ def bahn(size, var=b"SemiBold Condensed"):
 FONTS = [  # 名字, 字体, 字符集
     ("font_time", bahn(150), "0123456789:-"),
     ("font_mid", bahn(86), "0123456789.-"),
+    ("font_set", bahn(64), "0123456789-:"),          # 设置时间页的日期/时间
     ("font_unit", bahn(26, b"SemiBold"), "°CF%RH"),
     ("font_s", ImageFont.truetype(WINF + "msyhbd.ttc", 20), ASCII + CJK + "°"),
     ("font_xs", ImageFont.truetype(WINF + "msyh.ttc", 15), ASCII + CJK + "°"),
     # 底部“北京今日 …”一行与低电量提示：18px，含 GB2312 一级常用字 3755 个（任意城市名都能显示）
-    ("font_od", ImageFont.truetype(WINF + "msyh.ttc", 18), ASCII + CJK + "°，" + GB1),
+    ("font_od", ImageFont.truetype(WINF + "msyh.ttc", 18), ASCII + CJK + "°，：、。“”「」（）…·—" + GB1),
 ]
 
 

@@ -7,6 +7,7 @@ typedef struct { const glyph_t *g; uint16_t n; const uint8_t *bits; uint8_t line
 
 extern const font_t font_time;
 extern const font_t font_mid;
+extern const font_t font_set;
 extern const font_t font_unit;
 extern const font_t font_s;
 extern const font_t font_xs;
