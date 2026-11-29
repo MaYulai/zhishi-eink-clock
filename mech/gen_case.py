@@ -34,17 +34,29 @@ GAP = 0.0                        # 后盖与腔壁不留间隙（v2g：用户实
 BUMP_IN = 0.35                   # 卡扣凸点伸进前壳槽（槽深 0.5）的量。v2d 凸点外沿离腔壁还差 0.05，根本没卡上 → 装配松
 CV_X0, CV_Y0, CV_X1, CV_Y1 = CAV_X0 + GAP, WALL + GAP, W + XG - WALL - GAP, H - WALL - GAP
 CV_T = 1.5
+# 底边卡扣 (中心X, 半宽)。v2f：底边 40 → 12，让开屏 FPC 折叠区 X18.6~55.8。
+# v2i：右侧 65 → 73、半宽 5.2 → 4.0：原位置被翻板凹槽（X27.2~67.8，深到 Z2.35）切掉了悬臂根部 X59.8~67.8，
+# 悬臂只剩 2.4mm 宽的根连着；73 处让开凹槽，也让开底壁通风栅（X77.9 起）
+BOT_SNAPS = ((12.0, 5.2), (73.0, 4.0))
 # v2h：后盖 Z 向硬限位（后盖用力按时力走前壳，不经 PCB 压屏）
 STOP_TOP = 6.6                   # 顶部：前壳挡块下表面 / 后盖凸台顶面
 STOP_TOP_X = ((50.0, 60.0), (84.0, 92.0))
 STOP_BOT_X = (9.0, 72.0, 89.0)   # 底部：后盖立柱顶到前壳底部托块下表面 Z_PCB_BACK
 # 翻板支架
+# v2i（2026-11-29 用户：支架短、支起来不方便；嵌入后壳太浅装不牢）：
+#  - 下沿从 Y2.3 延到 Y0.2，与外框底面齐平，前壳底壁对应处开避让口（另留 0.8 指甲槽）
+#  - 铰轴从 Z1.0 加深到 Z1.6：卡入开口的导入段从 0.3 长到约 0.9，FDM 精度差也卡得住；翻板整体下沉 0.6
+#  - 加真正的限位：v2h 及以前实测（flap_angle 仿真）翻板能一直转到约 115° 才碰到，没有任何止挡，
+#    角度全靠铰链摩擦。现在翻板铰轴上方加一段楔形尾巴，打开到 STOP_DEG 时尾巴斜面整面贴住凹槽底。
 FL_X0, FL_X1 = 27.5, 67.5        # 40 宽
-FL_Y0, FL_AX = 2.3, 38.8 + DY        # 翻板下沿 / 铰轴 Y（轴下移避开电池）
+FL_Y0, FL_AX = 0.2, 38.8 + DY    # 翻板下沿 / 铰轴 Y（轴下移避开电池）
 FL_T = 2.0
-AX_Z = 1.0                       # 铰轴 Z
-REC_D = 2.35                     # 凹槽深（决定 26° 限位）
-BOSS_T = 3.1                     # 支架区后盖局部加厚到 3.1
+AX_Z = 1.6                       # 铰轴 Z（翻板 Z0.6~2.6）
+REC_D = 2.95                     # 凹槽深：翻板上表面以上留 0.35
+BOSS_T = 3.7                     # 支架区后盖局部加厚（凹槽底剩 0.75）
+STOP_DEG = 35.0                  # 打开限位角 → 整机后仰约 19°
+TAIL = 2.0                       # 限位尾巴伸过铰轴的长度（再长凹槽就碰电池 Y46.3）
+MOUTH_W = 1.7                    # 铰轴卡入开口宽（销 Φ2.0）
 
 
 def rbox(x0, y0, x1, y1, z0, z1, r=0.0):
@@ -117,8 +129,11 @@ def front_shell():
     # 卡扣槽：顶壁/底壁内侧，Z4.8~6.0，深 0.5
     for xc in (40.0, 75.0):
         body = body.cut(rbox(xc - 6, H - WALL - 0.01, xc + 6, H - WALL + 0.5, 4.8, 6.0))
-    for xc in (12.0, 65.0):
-        body = body.cut(rbox(xc - 6, WALL - 0.5, xc + 6, WALL + 0.01, 4.8, 6.0))
+    for xc, hw in BOT_SNAPS:
+        body = body.cut(rbox(xc - hw - 0.8, WALL - 0.5, xc + hw + 0.8, WALL + 0.01, 4.8, 6.0))
+
+    # v2i：底壁给翻板下端让位（翻板下沿与外框底面齐平），比凹槽再深 0.8 当指甲槽，方便扳开
+    body = body.cut(rbox(FL_X0 - 0.3, -1, FL_X1 + 0.3, WALL + 0.01, -1, REC_D + 0.8))
 
     # 正面下边框 Logo（下沉 0.4，打印时正面朝下）
     body = body.cut(logo(47.5, 6.6 + DY / 2, T - 0.4, T + 1))
@@ -159,17 +174,17 @@ def back_cover():
            .cut(rbox(CV_X0 + 1.3, CV_Y0 + 1.3, CV_X1 - 1.3, CV_Y1 - 1.3, 0, 5, 0.3)))
     c = c.union(rim)
     # 卡扣悬臂（顶/底边），Z 1.5~6.2，凸点伸进前壳槽 BUMP_IN
-    for xc, top in [(40.0, True), (75.0, True), (12.0, False), (65.0, False)]:   # v2f：底边 40 → 12，让开屏 FPC 折叠区 X18.6~55.8
+    for xc, top, hw in [(40.0, True, 5.2), (75.0, True, 5.2)] + [(x, False, h) for x, h in BOT_SNAPS]:
         ye = CV_Y1 - 0.3 if top else CV_Y0 + 0.3
         yi = ye - 1.0 if top else ye + 1.0
-        c = c.cut(rbox(xc - 6.6, min(ye, yi) - 0.1, xc - 5.4, max(ye, yi) + 0.1, CV_T, 4.1))
-        c = c.cut(rbox(xc + 5.4, min(ye, yi) - 0.1, xc + 6.6, max(ye, yi) + 0.1, CV_T, 4.1))
-        arm = rbox(xc - 5.2, min(ye, yi), xc + 5.2, max(ye, yi), CV_T - 0.01, 6.2)
+        c = c.cut(rbox(xc - hw - 1.4, min(ye, yi) - 0.1, xc - hw - 0.2, max(ye, yi) + 0.1, CV_T, 4.1))
+        c = c.cut(rbox(xc + hw + 0.2, min(ye, yi) - 0.1, xc + hw + 1.4, max(ye, yi) + 0.1, CV_T, 4.1))
+        arm = rbox(xc - hw, min(ye, yi), xc + hw, max(ye, yi), CV_T - 0.01, 6.2)
         # 凸点截面（YZ）：进槽一侧（+Z，装入时先碰壁）长斜面导入，Z4.9~5.3 全高，背面缓斜面便于撬开
         s = 1 if top else -1
         hb = GAP + 0.3 + BUMP_IN          # 从悬臂外表面算起的凸起高度
         pts = [(ye - s * 0.01, 4.85), (ye + s * hb, 5.15), (ye + s * hb, 5.35), (ye - s * 0.01, 5.95)]
-        bump = cq.Workplane("YZ").workplane(offset=xc - 5.0).polyline(pts).close().extrude(10.0)
+        bump = cq.Workplane("YZ").workplane(offset=xc - hw + 0.2).polyline(pts).close().extrude(2 * hw - 0.4)
         c = c.union(arm).union(bump)
     # 压 PCB 的立柱（避开支架区），顶到 PCB 背面 Z9.0（留 0.1）
     for px in POSTS:          # V2：避开 U5/C4/喇叭焊盘 LS1（2026-11-21 干涉检查发现）
@@ -191,12 +206,12 @@ def back_cover():
         c = c.cut(cq.Workplane("XY").workplane(offset=CV_T - 1.0).center(x, y).circle(5.1).extrude(2))
     # 支架区加厚
     c = c.union(rbox(FL_X0 - 2.3, CV_Y0, FL_X1 + 2.3, FL_AX + 3.0, CV_T - 0.01, BOSS_T, 1.0))
-    # 翻板凹槽（下端开口）
-    c = c.cut(rbox(FL_X0 - 0.3, CV_Y0 - 1, FL_X1 + 0.3, FL_AX + 1.5, -1, REC_D))
-    # 铰轴孔 Φ2.2 + 从背面卡入的 1.7 宽开口
+    # 翻板凹槽（下端开口），上端要容下限位尾巴（打开时尾巴往 +Y 最多到 FL_AX+2.1）
+    c = c.cut(rbox(FL_X0 - 0.3, CV_Y0 - 1, FL_X1 + 0.3, FL_AX + TAIL + 0.4, -1, REC_D))
+    # 铰轴孔 Φ2.2 + 从背面卡入的开口（比销细 0.3，导入段长约 0.9）
     for xs, xe in ((FL_X0 - 2.0, FL_X0 - 0.2), (FL_X1 + 0.2, FL_X1 + 2.0)):
         hole = cq.Workplane("YZ").workplane(offset=xs).center(FL_AX, AX_Z).circle(1.1).extrude(xe - xs)
-        mouth = rbox(xs, FL_AX - 0.85, xe, FL_AX + 0.85, -1, AX_Z)
+        mouth = rbox(xs, FL_AX - MOUTH_W / 2, xe, FL_AX + MOUTH_W / 2, -1, AX_Z)
         c = c.cut(hole).cut(mouth)
     # 下载接口 J3（PCB 1x3 排针孔，px35 py42）：翻板凹槽底开槽 + 导向套直通 PCB，翻开支架即可压排针升级/救砖
     jx, jy = 91.5 - 35.0, PY0 - 42.0
@@ -209,9 +224,22 @@ def back_cover():
     scx, scy = (sx0 + sx1) / 2, (sy0 + sy1) / 2
     def obround(w, h, z0, z1):
         return cq.Workplane("XY").workplane(offset=z0).center(scx, scy).slot2D(h, w, 90).extrude(z1 - z0)
-    ring = obround(20.0 + 0.5 + 2.0, 30.0 + 0.5 + 2.0, CV_T - 0.01, CV_T + 2.5).cut(obround(20.5, 30.5, CV_T - 1, CV_T + 3))
-    ring = ring.cut(rbox(scx - 2.5, sy0 - 3, scx + 2.5, sy0 + 3, CV_T, CV_T + 3))
+    # v2i（用户：上下都能出线、最好能把喇叭夹住）：两端都开 5mm 出线口；圈加高到喇叭顶面以上 0.6（喇叭厚 3.5），
+    # 两条直边内侧各 2 个卡爪（伸进 0.5，比圈内余量多 0.25），上沿 45° 导入斜面，按下去“咔”一声卡住喇叭边
+    SPK_T = 3.5
+    ring_top = CV_T + SPK_T + 0.6
+    ring = obround(20.0 + 0.5 + 2.0, 30.0 + 0.5 + 2.0, CV_T - 0.01, ring_top).cut(obround(20.5, 30.5, CV_T - 1, ring_top + 1))
+    for yy in (sy0, sy1):
+        ring = ring.cut(rbox(scx - 2.5, yy - 3, scx + 2.5, yy + 3, CV_T, ring_top + 1))
     c = c.union(ring)
+    zl = CV_T + SPK_T + 0.05                          # 卡爪下表面：喇叭顶面上方 0.05
+    for side in (-1, 1):
+        xw = scx + side * 10.25                       # 圈内壁 X
+        for yy in (scy - 3.0, scy + 3.0):               # 直边只有 ±5（30x20 跑道两端 R10）
+            # 截面（XZ）：内壁处从 zl 起，伸进 0.5 后 45° 斜回到圈顶
+            pts = [(xw + side * 0.01, zl), (xw - side * 0.5, zl), (xw - side * 0.5, zl + 0.05), (xw + side * 0.01, ring_top)]
+            claw = cq.Workplane("XZ").workplane(offset=-(yy + 1.8)).polyline(pts).close().extrude(3.6)
+            c = c.union(claw)
     # 出声槽：5 条 1.6 宽 x 20 长、间距 3.5（筋 1.9）。2026-11-25 原 54 个 Φ1.6 小孔间距 2.6，墙 5 圈时孔间墙线重叠、难打
     for i in range(5):
         hx = (sx0 + sx1) / 2 + (i - 2) * 3.5
@@ -224,8 +252,19 @@ def back_cover():
 
 # ======================= 翻板支架 =======================
 def flap():
-    L = FL_AX - FL_Y0                 # 轴到下沿 38
-    f = rbox(FL_X0, FL_Y0, FL_X1, FL_AX, 0, FL_T)
+    import math
+    z0 = AX_Z - FL_T / 2              # 翻板背面 Z（v2i 下沉到 0.6）
+    f = rbox(FL_X0, FL_Y0, FL_X1, FL_AX, z0, z0 + FL_T)
+    # 限位尾巴（铰轴上方 TAIL 长）：上表面是斜面 sin(θs)·u + cos(θs)·w = h，打开到 θs 时整面贴住凹槽底
+    # （u = Y-FL_AX，w = Z-AX_Z，h = 凹槽底到轴 = REC_D-AX_Z；0~θs 之间尾巴上任一点都不超过 h，到 θs 正好碰上）
+    th = math.radians(STOP_DEG)
+    h = REC_D - AX_Z
+    u0 = (h - FL_T / 2 * math.cos(th)) / math.sin(th)          # 斜面与翻板上表面的交线
+    wt = (h - TAIL * math.sin(th)) / math.cos(th)               # 尾端斜面高度
+    tail = (cq.Workplane("YZ").workplane(offset=FL_X0 + 0.5)
+            .polyline([(FL_AX, AX_Z - 1), (FL_AX + TAIL, AX_Z - 1), (FL_AX + TAIL, AX_Z + wt),
+                       (FL_AX + u0, AX_Z + 1), (FL_AX, AX_Z + 1)]).close().extrude(FL_X1 - FL_X0 - 1.0))
+    f = f.union(tail)
     top = cq.Workplane("YZ").workplane(offset=FL_X0).center(FL_AX, AX_Z).circle(1.0).extrude(FL_X1 - FL_X0)
     f = f.union(top)
     # 销轴 Φ2.0 两侧各伸 1.6
@@ -234,7 +273,7 @@ def flap():
     # 下沿外侧倒角，方便指甲扳开
     f = f.edges("|X and <Y and <Z").chamfer(0.9)
     # 外表面 Logo 浮雕（凸 0.4 → 改为下沉 0.4，翻板外表面朝下打印更平整）
-    f = f.cut(logo((FL_X0 + FL_X1) / 2, 22.0 + DY / 2, -0.01, 0.4, s=10.0).mirror("YZ", ((FL_X0 + FL_X1) / 2, 0, 0)))
+    f = f.cut(logo((FL_X0 + FL_X1) / 2, 22.0 + DY / 2, z0 - 0.01, z0 + 0.4, s=10.0).mirror("YZ", ((FL_X0 + FL_X1) / 2, 0, 0)))
     return f
 
 

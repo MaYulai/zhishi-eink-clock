@@ -55,7 +55,7 @@ EXP = {"前壳": 78, "按键顶杆 ×3": 58, "墨水屏 4.2寸": 46, "屏排线 
        "电池 603562": 6, "喇叭 3020": 6, "磁铁 Φ10 ×2": -4, "后盖": -14, "翻板": -34}
 
 
-def flap_open(w, deg=26.0):
+def flap_open(w, deg=G.STOP_DEG):
     return w.rotate((0, G.FL_AX, G.AX_Z), (1, G.FL_AX, G.AX_Z), deg)
 
 
@@ -149,10 +149,10 @@ if __name__ == "__main__":
 
     # 1. 整机正面 / 背面（翻板打开）
     items = [(stl(n, w, "a"), COL[n], 1.0) for n, w in asm.items() if n in ("前壳", "后盖", "翻板", "墨水屏 4.2寸")]
-    render(items, os.path.join(VIEWS, "1_整机_正面.png"), 30, 22, title="知时 V2 整机（外壳 v2h，95.8 × 87.7 × 13）")
+    render(items, os.path.join(VIEWS, "1_整机_正面.png"), 30, 22, title="知时 V2 整机（外壳 v2i，95.8 × 87.7 × 13）")
     back = dict(asm); back["翻板"] = flap_open(asm["翻板"])
     items = [(stl(n + "o", w, "b"), COL[n], 1.0) for n, w in back.items() if n in ("前壳", "后盖", "翻板")]
-    render(items, os.path.join(VIEWS, "2_整机_背面_支架打开.png"), 210, 18, title="背面：翻板支架打开 26°，翻开后露出 J3 下载口")
+    render(items, os.path.join(VIEWS, "2_整机_背面_支架打开.png"), 210, 18, title="背面：翻板支架打开到限位 35°（整机后仰约 19°），翻开后露出 J3 下载口")
 
     # 2. 爆炸图（正面斜视、背面斜视）
     ex = {n: w.translate((0, 0, EXP[n])) for n, w in asm.items()}
