@@ -1,0 +1,186 @@
+** Drc report for thermo_clock.kicad_pcb **
+** Created on 2026-11-25T04:18:54 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 21 DRC violations **
+[hole_clearance]: 孔间距违规 (<电路板配置> 中的 "孔" 约束 间距 0.2000 mm; 实际 0.1812 mm)
+    Rule: <电路板配置> 中的 "孔" 约束; error
+    @(182.1200 mm, 161.2000 mm): Pad A1B12 [GND] of J1 on F.Cu
+    @(183.2000 mm, 160.8900 mm): NPTH pad of J1
+[hole_clearance]: 孔间距违规 (<电路板配置> 中的 "孔" 约束 间距 0.2000 mm; 实际 0.1812 mm)
+    Rule: <电路板配置> 中的 "孔" 约束; error
+    @(182.1200 mm, 154.8000 mm): Pad B1A12 [GND] of J1 on F.Cu
+    @(183.2000 mm, 155.1100 mm): NPTH pad of J1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: <电路板配置> 中的 "丝印" 约束; warning
+    @(106.8000 mm, 154.0000 mm): Segment on Edge.Cuts
+    @(106.8047 mm, 161.7907 mm): PCB text 'TX' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: <电路板配置> 中的 "丝印" 约束; warning
+    @(103.5000 mm, 147.0000 mm): Segment of MK1 on F.Silkscreen
+    @(103.0078 mm, 147.1400 mm): Segment of C22 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(136.4000 mm, 158.2500 mm): Circle of Y1 on F.Silkscreen
+    @(135.5000 mm, 157.7500 mm): Pad 1 [XTAL32_P] of Y1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(155.8000 mm, 139.5000 mm): Footprint text of BT1 (+)
+    @(157.0000 mm, 139.5000 mm): Pad 1 [VBAT] of BT1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.2000 mm, 139.5000 mm): Footprint text of BT1 (-)
+    @(161.0000 mm, 139.5000 mm): Pad 2 [GND] of BT1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.9000 mm, 138.0000 mm): Footprint text of LS1 (+)
+    @(168.2500 mm, 138.0000 mm): Pad 1 [SPK_P] of LS1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.5000 mm, 106.0000 mm): Segment on F.Silkscreen
+    @(178.6000 mm, 106.2100 mm): Pad 1 [3V3] of R11 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.5000 mm, 106.0000 mm): Segment on F.Silkscreen
+    @(185.6000 mm, 106.2100 mm): Pad 1 [3V3] of R19 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(166.5000 mm, 106.0000 mm): Segment on F.Silkscreen
+    @(171.6000 mm, 106.2100 mm): Pad 1 [3V3] of R10 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(182.2400 mm, 103.3200 mm): Segment of SW3 on F.Silkscreen
+    @(183.0000 mm, 103.6000 mm): NPTH pad of SW3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(183.6300 mm, 101.2800 mm): Segment of SW3 on F.Silkscreen
+    @(183.0000 mm, 101.0000 mm): NPTH pad of SW3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(169.6300 mm, 101.2800 mm): Segment of SW1 on F.Silkscreen
+    @(169.0000 mm, 101.0000 mm): NPTH pad of SW1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(168.2400 mm, 103.3200 mm): Segment of SW1 on F.Silkscreen
+    @(169.0000 mm, 103.6000 mm): NPTH pad of SW1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(175.2400 mm, 103.3200 mm): Segment of SW2 on F.Silkscreen
+    @(176.0000 mm, 103.6000 mm): NPTH pad of SW2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(176.6300 mm, 101.2800 mm): Segment of SW2 on F.Silkscreen
+    @(176.0000 mm, 101.0000 mm): NPTH pad of SW2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(173.1000 mm, 138.0000 mm): Footprint text of LS1 (-)
+    @(171.7500 mm, 138.0000 mm): Pad 2 [SPK_N] of LS1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(181.8500 mm, 162.4500 mm): Circle of J1 on F.Silkscreen
+    @(182.6700 mm, 162.3200 mm): PTH pad 13 [GND] of J1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.0000 mm, 162.9000 mm): Segment of L1 on F.Silkscreen
+    @(182.6700 mm, 162.3200 mm): PTH pad 13 [GND] of J1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(180.0000 mm, 165.5500 mm): Circle of L1 on F.Silkscreen
+    @(180.1800 mm, 164.3000 mm): Pad 1 [3V3] of L1 on F.Cu
+
+** Found 21 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.9500 mm, 166.0500 mm): Pad 1 [VBAT] of U3 on F.Cu
+    @(138.8500 mm, 166.0500 mm): Track [VBAT] on F.Cu, length 0.6242 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.9500 mm, 166.0500 mm): Pad 1 [VBAT] of U3 on F.Cu
+    @(109.4000 mm, 163.8900 mm): Pad 1 [VBAT] of R5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(154.9000 mm, 141.6000 mm): Track [VBAT] on F.Cu, length 2.9698 mm
+    @(171.4358 mm, 141.5568 mm): Track [VBAT] on F.Cu, length 0.1290 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.5000 mm, 141.4926 mm): Track [VBAT] on F.Cu, length 0.2426 mm
+    @(172.7200 mm, 141.3524 mm): Track [VBAT] on F.Cu, length 0.1476 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(172.7200 mm, 141.3524 mm): Track [VBAT] on F.Cu, length 0.1476 mm
+    @(177.9500 mm, 152.1500 mm): Track [VBAT] on F.Cu, length 0.6802 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(170.2500 mm, 140.5000 mm): Pad 10 [SPK_N] of U5 on F.Cu
+    @(171.7500 mm, 138.0000 mm): Pad 2 [SPK_N] of LS1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(183.0200 mm, 166.3433 mm): Track [EPD_SW] on F.Cu, length 2.0433 mm
+    @(178.5000 mm, 164.6000 mm): Pad 3 [EPD_SW] of Q1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.4000 mm, 169.5500 mm): Pad 1 [EPD_SW] of C14 on F.Cu
+    @(183.1000 mm, 167.3000 mm): Track [EPD_SW] on F.Cu, length 0.8767 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.5000 mm, 165.5500 mm): Pad 2 [EPD_RESE] of Q1 on F.Cu
+    @(171.2500 mm, 161.3800 mm): Pad 3 [EPD_RESE] of J2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(176.6750 mm, 167.6000 mm): Pad 1 [EPD_RESE] of R16 on F.Cu
+    @(176.5000 mm, 165.5500 mm): Pad 2 [EPD_RESE] of Q1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(103.0800 mm, 158.5858 mm): Track [3V3] on F.Cu, length 0.5858 mm
+    @(111.0900 mm, 150.0000 mm): Track [3V3] on F.Cu, length 0.6568 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(116.7867 mm, 144.9967 mm): Track [3V3] on F.Cu, length 0.6976 mm
+    @(118.5500 mm, 145.4900 mm): Pad 1 [3V3] of R9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(136.9500 mm, 163.7500 mm): Track [3V3] on F.Cu, length 0.6242 mm
+    @(140.6000 mm, 147.1100 mm): Track [3V3] on F.Cu, length 15.7400 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(139.0000 mm, 145.5100 mm): Track [3V3] on F.Cu, length 2.2627 mm
+    @(118.5500 mm, 145.4900 mm): Pad 1 [3V3] of R9 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.0000 mm, 162.0000 mm): Pad 1 [3V3] of TP1 on F.Cu
+    @(140.6000 mm, 147.1100 mm): Track [3V3] on F.Cu, length 15.7400 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(143.0000 mm, 162.0000 mm): Pad 1 [3V3] of TP1 on F.Cu
+    @(164.3000 mm, 157.5000 mm): Track [3V3] on F.Cu, length 0.4243 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(165.2500 mm, 157.7000 mm): Track [3V3] on F.Cu, length 0.2828 mm
+    @(170.0000 mm, 155.5100 mm): Track [3V3] on F.Cu, length 1.4000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(171.6000 mm, 106.2100 mm): Pad 1 [3V3] of R10 on F.Cu
+    @(170.0000 mm, 155.5100 mm): Track [3V3] on F.Cu, length 1.4000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(178.6000 mm, 106.2100 mm): Track [3V3] on F.Cu, length 7.0000 mm
+    @(171.6000 mm, 106.2100 mm): Pad 1 [3V3] of R10 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(180.1800 mm, 164.3000 mm): Pad 1 [3V3] of L1 on F.Cu
+    @(170.0000 mm, 155.5100 mm): Track [3V3] on F.Cu, length 1.4000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(185.4000 mm, 165.2500 mm): Pad 1 [3V3] of C12 on F.Cu
+    @(180.1800 mm, 164.3000 mm): Pad 1 [3V3] of L1 on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

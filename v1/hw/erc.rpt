@@ -1,0 +1,955 @@
+ERC report (2026-11-21T07:34:08, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(20.32 mm, 156.21 mm): Symbol C8 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(20.32 mm, 156.21 mm): Symbol C8 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(20.32 mm, 160.02 mm): Symbol #PWR030 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(24.13 mm, 43.18 mm): Symbol #FLG1 [PWR_FLAG]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(24.13 mm, 71.12 mm): Symbol #PWR005 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Power output 的引脚已连接
+    ; warning
+    @(26.67 mm, 43.18 mm): Symbol J1 Pin 13 [EH, Unspecified, Line]
+    @(24.13 mm, 43.18 mm): Symbol #FLG1 Pin 1 [Power output, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(26.67 mm, 71.12 mm): Symbol J1 Pin 14 [EH, Unspecified, Line]
+    @(24.13 mm, 71.12 mm): Symbol #PWR005 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(27.94 mm, 172.72 mm): Symbol Y1 Pin 1 [1, Unspecified, Line]
+    @(27.94 mm, 177.80 mm): Symbol C9 Pin 1 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(27.94 mm, 181.61 mm): Symbol C9 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(27.94 mm, 181.61 mm): Symbol C9 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(27.94 mm, 185.42 mm): Symbol #PWR031 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(33.02 mm, 172.72 mm): Symbol Y1 [Q13FC1350000400]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(33.02 mm, 172.72 mm): Symbol Y1 [Q13FC1350000400]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(38.10 mm, 57.15 mm): Symbol J1 [TYPE-C16PIN2MD]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(38.10 mm, 57.15 mm): Symbol J1 [TYPE-C16PIN2MD]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(38.10 mm, 172.72 mm): Symbol Y1 Pin 2 [2, Unspecified, Line]
+    @(38.10 mm, 177.80 mm): Symbol C10 Pin 1 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(38.10 mm, 181.61 mm): Symbol C10 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(38.10 mm, 181.61 mm): Symbol C10 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(38.10 mm, 185.42 mm): Symbol #PWR032 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(41.91 mm, 261.62 mm): Symbol #PWR054 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(41.91 mm, 265.43 mm): Symbol R8 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(41.91 mm, 265.43 mm): Symbol R8 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(43.18 mm, 144.78 mm): Symbol #PWR029 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(43.18 mm, 148.59 mm): Symbol R7 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(43.18 mm, 148.59 mm): Symbol R7 [R]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(44.45 mm, 43.18 mm): Symbol J1 Pin A1B12 [GND, Unspecified, Line]
+    @(50.80 mm, 43.18 mm): Symbol #PWR003 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(44.45 mm, 45.72 mm): Symbol J1 Pin A4B9 [VBUS, Unspecified, Line]
+    @(44.45 mm, 68.58 mm): Symbol J1 Pin B4A9 [VBUS, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(44.45 mm, 50.80 mm): Symbol J1 Pin A5 [CC1, Unspecified, Line]
+    @(72.39 mm, 50.80 mm): Symbol R1 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(44.45 mm, 53.34 mm): Symbol J1 Pin B7 [Dn2, Unspecified, Line]
+    @(64.77 mm, 198.12 mm): Symbol U1 Pin 26 [IO18, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(44.45 mm, 55.88 mm): Symbol J1 Pin A6 [Dp1, Unspecified, Line]
+    @(44.45 mm, 60.96 mm): Symbol J1 Pin B6 [Dp2, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(44.45 mm, 58.42 mm): Symbol J1 Pin A7 [Dn1, Unspecified, Line]
+    @(44.45 mm, 53.34 mm): Symbol J1 Pin B7 [Dn2, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(44.45 mm, 60.96 mm): Symbol J1 Pin B6 [Dp2, Unspecified, Line]
+    @(87.63 mm, 198.12 mm): Symbol U1 Pin 27 [IO19, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(44.45 mm, 66.04 mm): Symbol J1 Pin B5 [CC2, Unspecified, Line]
+    @(72.39 mm, 66.04 mm): Symbol R2 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(44.45 mm, 68.58 mm): Symbol J1 Pin B4A9 [VBUS, Unspecified, Line]
+    @(55.88 mm, 68.58 mm): Symbol #PWR006 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(44.45 mm, 71.12 mm): Symbol J1 Pin B1A12 [GND, Unspecified, Line]
+    @(50.80 mm, 71.12 mm): Symbol #PWR004 Pin 1 [Power input, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(48.26 mm, 245.11 mm): Symbol #PWR053 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(48.26 mm, 248.92 mm): Symbol R9 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(48.26 mm, 248.92 mm): Symbol R9 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(50.80 mm, 43.18 mm): Symbol #PWR003 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(50.80 mm, 71.12 mm): Symbol #PWR004 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(54.61 mm, 252.73 mm): Symbol U2 Pin 1 [SDA, Unspecified, Line]
+    @(48.26 mm, 252.73 mm): Symbol R9 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(54.61 mm, 255.27 mm): Symbol U2 Pin 2 [SCL, Unspecified, Line]
+    @(41.91 mm, 269.24 mm): Symbol R8 Pin 2 [Passive, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(55.88 mm, 68.58 mm): Symbol #PWR006 [VBUS]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(55.88 mm, 139.70 mm): Symbol #PWR026 [+3V3]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(62.23 mm, 135.89 mm): Symbol #PWR025 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(62.23 mm, 160.02 mm): Symbol #PWR027 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(62.23 mm, 167.64 mm): Symbol #PWR028 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(63.50 mm, 254.00 mm): Symbol U2 [SHT40-AD1B-R3]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(63.50 mm, 254.00 mm): Symbol U2 [SHT40-AD1B-R3]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(64.77 mm, 134.62 mm): Symbol U1 Pin 1 [GND, Unspecified, Line]
+    @(64.77 mm, 137.16 mm): Symbol U1 Pin 2 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(64.77 mm, 137.16 mm): Symbol U1 Pin 2 [GND, Unspecified, Line]
+    @(62.23 mm, 135.89 mm): Symbol #PWR025 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(64.77 mm, 139.70 mm): Symbol U1 Pin 3 [3V3, Unspecified, Line]
+    @(55.88 mm, 139.70 mm): Symbol #PWR026 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(64.77 mm, 144.78 mm): Symbol U1 Pin 5 [IO2, Unspecified, Line]
+    @(54.61 mm, 255.27 mm): Symbol U2 Pin 2 [SCL, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 147.32 mm): Symbol U1 Pin 6 [IO3, Unspecified, Line]
+    @(111.76 mm, 259.08 mm): Symbol R10 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 152.40 mm): Symbol U1 Pin 8 [EN, Unspecified, Line]
+    @(43.18 mm, 152.40 mm): Symbol R7 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(64.77 mm, 160.02 mm): Symbol U1 Pin 11 [GND, Unspecified, Line]
+    @(62.23 mm, 160.02 mm): Symbol #PWR027 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(64.77 mm, 162.56 mm): Symbol U1 Pin 12 [IO0, Unspecified, Line]
+    @(27.94 mm, 172.72 mm): Symbol Y1 Pin 1 [1, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(64.77 mm, 165.10 mm): Symbol U1 Pin 13 [IO1, Unspecified, Line]
+    @(38.10 mm, 172.72 mm): Symbol Y1 Pin 2 [2, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(64.77 mm, 167.64 mm): Symbol U1 Pin 14 [GND, Unspecified, Line]
+    @(62.23 mm, 167.64 mm): Symbol #PWR028 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 172.72 mm): Symbol U1 Pin 16 [IO10, Unspecified, Line]
+    @(144.78 mm, 182.88 mm): Symbol R14 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 177.80 mm): Symbol U1 Pin 18 [IO4, Unspecified, Line]
+    @(299.72 mm, 50.80 mm): Symbol R6 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 180.34 mm): Symbol U1 Pin 19 [IO5, Unspecified, Line]
+    @(162.56 mm, 259.08 mm): Symbol R11 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(64.77 mm, 187.96 mm): Symbol U1 Pin 22 [IO8, Unspecified, Line]
+    @(54.61 mm, 252.73 mm): Symbol U2 Pin 1 [SDA, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(64.77 mm, 190.50 mm): Symbol U1 Pin 23 [IO9, Unspecified, Line]
+    @(132.08 mm, 182.88 mm): Symbol R12 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(72.39 mm, 252.73 mm): Symbol U2 Pin 4 [VSS, Unspecified, Line]
+    @(74.93 mm, 252.73 mm): Symbol #PWR055 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(72.39 mm, 255.27 mm): Symbol U2 Pin 3 [VDD, Unspecified, Line]
+    @(81.28 mm, 255.27 mm): Symbol C11 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(72.39 mm, 257.81 mm): Symbol U2 Pin 5 [EP, Unspecified, Line]
+    @(74.93 mm, 257.81 mm): Symbol #PWR058 Pin 1 [Power input, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(74.93 mm, 252.73 mm): Symbol #PWR055 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(74.93 mm, 257.81 mm): Symbol #PWR058 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(76.20 mm, 50.80 mm): Symbol R1 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(76.20 mm, 50.80 mm): Symbol R1 [R]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(76.20 mm, 66.04 mm): Symbol R2 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(76.20 mm, 66.04 mm): Symbol R2 [R]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(76.20 mm, 165.10 mm): Symbol U1 [ESP32-C3-MINI-1-H4X]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(76.20 mm, 165.10 mm): Symbol U1 [ESP32-C3-MINI-1-H4X]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(81.28 mm, 259.08 mm): Symbol C11 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(81.28 mm, 259.08 mm): Symbol C11 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(81.28 mm, 262.89 mm): Symbol #PWR057 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(82.55 mm, 50.80 mm): Symbol #PWR001 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(82.55 mm, 66.04 mm): Symbol #PWR002 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(86.36 mm, 255.27 mm): Symbol #PWR056 [+3V3]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(87.63 mm, 132.08 mm): Symbol U1 Pin 53 [GND, Unspecified, Line]
+    @(62.23 mm, 135.89 mm): Symbol #PWR025 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 134.62 mm): Symbol U1 Pin 52 [GND, Unspecified, Line]
+    @(87.63 mm, 132.08 mm): Symbol U1 Pin 53 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 137.16 mm): Symbol U1 Pin 51 [GND, Unspecified, Line]
+    @(87.63 mm, 134.62 mm): Symbol U1 Pin 52 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 139.70 mm): Symbol U1 Pin 50 [GND, Unspecified, Line]
+    @(87.63 mm, 137.16 mm): Symbol U1 Pin 51 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 142.24 mm): Symbol U1 Pin 49 [GND, Unspecified, Line]
+    @(87.63 mm, 139.70 mm): Symbol U1 Pin 50 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 144.78 mm): Symbol U1 Pin 48 [GND, Unspecified, Line]
+    @(87.63 mm, 142.24 mm): Symbol U1 Pin 49 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 147.32 mm): Symbol U1 Pin 47 [GND, Unspecified, Line]
+    @(87.63 mm, 144.78 mm): Symbol U1 Pin 48 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 149.86 mm): Symbol U1 Pin 46 [GND, Unspecified, Line]
+    @(87.63 mm, 147.32 mm): Symbol U1 Pin 47 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 152.40 mm): Symbol U1 Pin 45 [GND, Unspecified, Line]
+    @(87.63 mm, 149.86 mm): Symbol U1 Pin 46 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 154.94 mm): Symbol U1 Pin 44 [GND, Unspecified, Line]
+    @(87.63 mm, 152.40 mm): Symbol U1 Pin 45 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 157.48 mm): Symbol U1 Pin 43 [GND, Unspecified, Line]
+    @(87.63 mm, 154.94 mm): Symbol U1 Pin 44 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 160.02 mm): Symbol U1 Pin 42 [GND, Unspecified, Line]
+    @(87.63 mm, 157.48 mm): Symbol U1 Pin 43 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 162.56 mm): Symbol U1 Pin 41 [GND, Unspecified, Line]
+    @(87.63 mm, 160.02 mm): Symbol U1 Pin 42 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 165.10 mm): Symbol U1 Pin 40 [GND, Unspecified, Line]
+    @(87.63 mm, 162.56 mm): Symbol U1 Pin 41 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 167.64 mm): Symbol U1 Pin 39 [GND, Unspecified, Line]
+    @(87.63 mm, 165.10 mm): Symbol U1 Pin 40 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 170.18 mm): Symbol U1 Pin 38 [GND, Unspecified, Line]
+    @(87.63 mm, 167.64 mm): Symbol U1 Pin 39 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 172.72 mm): Symbol U1 Pin 37 [GND, Unspecified, Line]
+    @(87.63 mm, 170.18 mm): Symbol U1 Pin 38 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(87.63 mm, 175.26 mm): Symbol U1 Pin 36 [GND, Unspecified, Line]
+    @(87.63 mm, 172.72 mm): Symbol U1 Pin 37 [GND, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(87.63 mm, 187.96 mm): Symbol U1 Pin 31 [TXD0, Unspecified, Line]
+    @(99.06 mm, 187.96 mm): Symbol R13 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(87.63 mm, 190.50 mm): Symbol U1 Pin 30 [RXD0, Unspecified, Line]
+    @(222.25 mm, 228.60 mm): Symbol TP4 Pin 1 [1, Passive, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(88.90 mm, 45.72 mm): Symbol #FLG2 [PWR_FLAG]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(91.44 mm, 175.26 mm): Symbol #PWR033 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(99.06 mm, 49.53 mm): Symbol C1 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(99.06 mm, 49.53 mm): Symbol C1 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(99.06 mm, 53.34 mm): Symbol #PWR008 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(99.06 mm, 180.34 mm): Symbol #PWR034 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(99.06 mm, 184.15 mm): Symbol R13 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(99.06 mm, 184.15 mm): Symbol R13 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(106.68 mm, 45.72 mm): Symbol #PWR007 [VBUS]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(109.22 mm, 57.15 mm): Symbol R3 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(109.22 mm, 57.15 mm): Symbol R3 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(109.22 mm, 60.96 mm): Symbol #PWR009 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(111.76 mm, 251.46 mm): Symbol #PWR059 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(111.76 mm, 255.27 mm): Symbol R10 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(111.76 mm, 255.27 mm): Symbol R10 [R]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(114.30 mm, 48.26 mm): Symbol U4 Pin 4 [VCC, Unspecified, Line]
+    @(106.68 mm, 45.72 mm): Symbol #PWR007 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(114.30 mm, 53.34 mm): Symbol U4 Pin 5 [PROG, Unspecified, Line]
+    @(109.22 mm, 53.34 mm): Symbol R3 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(119.38 mm, 259.08 mm): Symbol SW1 Pin 1 [1, Unspecified, Line]
+    @(111.76 mm, 259.08 mm): Symbol R10 Pin 2 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(127.00 mm, 50.80 mm): Symbol U4 [TP4054]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(127.00 mm, 50.80 mm): Symbol U4 [TP4054]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(127.00 mm, 260.35 mm): Symbol SW1 [K2-1114SA-A4SW-06]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(127.00 mm, 260.35 mm): Symbol SW1 [K2-1114SA-A4SW-06]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(132.08 mm, 175.26 mm): Symbol #PWR035 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(132.08 mm, 179.07 mm): Symbol R12 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(132.08 mm, 179.07 mm): Symbol R12 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(134.62 mm, 264.16 mm): Symbol #PWR060 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(134.62 mm, 264.16 mm): Symbol SW1 Pin 4 [4, Unspecified, Line]
+    @(134.62 mm, 264.16 mm): Symbol #PWR060 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power output 的引脚已连接
+    ; warning
+    @(139.70 mm, 48.26 mm): Symbol U4 Pin 3 [BAT, Unspecified, Line]
+    @(149.86 mm, 48.26 mm): Symbol #FLG3 Pin 1 [Power output, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(139.70 mm, 50.80 mm): Symbol U4 Pin 2 [GND, Unspecified, Line]
+    @(144.78 mm, 50.80 mm): Symbol #PWR010 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(139.70 mm, 53.34 mm): Symbol U4 Pin 1 [CHRG, Unspecified, Line]
+    @(144.78 mm, 67.31 mm): Symbol LED1 Pin 1 [K, Passive, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(140.97 mm, 226.06 mm): Symbol #PWR063 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(144.78 mm, 50.80 mm): Symbol #PWR010 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(144.78 mm, 175.26 mm): Symbol #PWR036 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(144.78 mm, 179.07 mm): Symbol R14 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(144.78 mm, 179.07 mm): Symbol R14 [R]
+[footprint_link_issues]: 当前配置中不包含封装库 'LED_SMD'
+    ; warning
+    @(148.59 mm, 67.31 mm): Symbol LED1 [LED]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(148.59 mm, 67.31 mm): Symbol LED1 [LED]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(149.86 mm, 48.26 mm): Symbol #FLG3 [PWR_FLAG]
+[footprint_link_issues]: 当前配置中不包含封装库 'thermo'
+    ; warning
+    @(149.86 mm, 228.60 mm): Symbol J3 [Conn_01x03]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector_Generic'
+    ; warning
+    @(149.86 mm, 228.60 mm): Symbol J3 [Conn_01x03]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(157.48 mm, 52.07 mm): Symbol C2 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(157.48 mm, 52.07 mm): Symbol C2 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(157.48 mm, 55.88 mm): Symbol #PWR012 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(160.02 mm, 67.31 mm): Symbol R4 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(160.02 mm, 67.31 mm): Symbol R4 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(162.56 mm, 251.46 mm): Symbol #PWR061 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(162.56 mm, 255.27 mm): Symbol R11 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(162.56 mm, 255.27 mm): Symbol R11 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(166.37 mm, 67.31 mm): Symbol #PWR011 [VBUS]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(167.64 mm, 48.26 mm): Symbol #PWR013 [+BATT]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(168.91 mm, 232.41 mm): Symbol #PWR064 [+3V3]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(170.18 mm, 259.08 mm): Symbol SW2 Pin 1 [1, Unspecified, Line]
+    @(162.56 mm, 259.08 mm): Symbol R11 Pin 2 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'TestPoint'
+    ; warning
+    @(172.72 mm, 228.60 mm): Symbol TP1 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector'
+    ; warning
+    @(172.72 mm, 228.60 mm): Symbol TP1 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(173.99 mm, 50.80 mm): Symbol #PWR014 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(177.80 mm, 260.35 mm): Symbol SW2 [K2-1114SA-A4SW-06]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(177.80 mm, 260.35 mm): Symbol SW2 [K2-1114SA-A4SW-06]
+[footprint_link_issues]: 当前配置中不包含封装库 'thermo'
+    ; warning
+    @(182.88 mm, 48.26 mm): Symbol BT1 [Conn_01x02]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector_Generic'
+    ; warning
+    @(182.88 mm, 48.26 mm): Symbol BT1 [Conn_01x02]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(185.42 mm, 232.41 mm): Symbol #PWR065 [+BATT]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(185.42 mm, 264.16 mm): Symbol #PWR062 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(185.42 mm, 264.16 mm): Symbol SW2 Pin 4 [4, Unspecified, Line]
+    @(185.42 mm, 264.16 mm): Symbol #PWR062 Pin 1 [Power input, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'TestPoint'
+    ; warning
+    @(189.23 mm, 228.60 mm): Symbol TP2 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector'
+    ; warning
+    @(189.23 mm, 228.60 mm): Symbol TP2 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(205.74 mm, 48.26 mm): Symbol #PWR015 [+BATT]
+[footprint_link_issues]: 当前配置中不包含封装库 'TestPoint'
+    ; warning
+    @(205.74 mm, 228.60 mm): Symbol TP3 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector'
+    ; warning
+    @(205.74 mm, 228.60 mm): Symbol TP3 [TestPoint]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(214.63 mm, 52.07 mm): Symbol C3 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(214.63 mm, 52.07 mm): Symbol C3 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(214.63 mm, 55.88 mm): Symbol #PWR016 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'TestPoint'
+    ; warning
+    @(222.25 mm, 228.60 mm): Symbol TP4 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'Connector'
+    ; warning
+    @(222.25 mm, 228.60 mm): Symbol TP4 [TestPoint]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(232.41 mm, 50.80 mm): Symbol #PWR017 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(233.68 mm, 48.26 mm): Symbol U3 Pin 1 [VIN, Unspecified, Line]
+    @(233.68 mm, 53.34 mm): Symbol U3 Pin 3 [EN, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(233.68 mm, 50.80 mm): Symbol U3 Pin 2 [GND, Unspecified, Line]
+    @(232.41 mm, 50.80 mm): Symbol #PWR017 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(233.68 mm, 53.34 mm): Symbol U3 Pin 3 [EN, Unspecified, Line]
+    @(214.63 mm, 48.26 mm): Symbol C3 Pin 1 [Passive, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(241.30 mm, 120.65 mm): Symbol #PWR037 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(241.30 mm, 124.46 mm): Symbol C12 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(241.30 mm, 124.46 mm): Symbol C12 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(241.30 mm, 128.27 mm): Symbol #PWR038 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(243.84 mm, 50.80 mm): Symbol U3 [RT9080-33GJ5]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(243.84 mm, 50.80 mm): Symbol U3 [RT9080-33GJ5]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(243.84 mm, 173.99 mm): Symbol #PWR052 [+3V3]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(248.92 mm, 209.55 mm): Symbol C16 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(248.92 mm, 209.55 mm): Symbol C16 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(248.92 mm, 213.36 mm): Symbol #PWR051 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Power output 的引脚已连接
+    ; warning
+    @(254.00 mm, 48.26 mm): Symbol U3 Pin 5 [VOUT, Unspecified, Line]
+    @(256.54 mm, 48.26 mm): Symbol #FLG4 Pin 1 [Power output, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(256.54 mm, 48.26 mm): Symbol #FLG4 [PWR_FLAG]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(256.54 mm, 101.60 mm): Symbol D1 Pin 2 [A, Unspecified, Line]
+    @(325.12 mm, 191.77 mm): Symbol J2 Pin 23 [23, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(256.54 mm, 120.65 mm): Symbol L1 Pin 1 [1, Unspecified, Line]
+    @(241.30 mm, 120.65 mm): Symbol #PWR037 Pin 1 [Power input, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(260.35 mm, 205.74 mm): Symbol #PWR050 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(261.62 mm, 52.07 mm): Symbol C4 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(261.62 mm, 52.07 mm): Symbol C4 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(261.62 mm, 55.88 mm): Symbol #PWR019 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(261.62 mm, 101.60 mm): Symbol D1 [MBR0530_C475718]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(261.62 mm, 101.60 mm): Symbol D1 [MBR0530_C475718]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(261.62 mm, 120.65 mm): Symbol L1 [AWL3225FP470MTF]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(261.62 mm, 120.65 mm): Symbol L1 [AWL3225FP470MTF]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(266.70 mm, 101.60 mm): Symbol D1 Pin 1 [K, Unspecified, Line]
+    @(276.86 mm, 106.68 mm): Symbol C14 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(266.70 mm, 120.65 mm): Symbol L1 Pin 2 [2, Unspecified, Line]
+    @(271.78 mm, 127.00 mm): Symbol Q1 Pin 3 [D, Unspecified, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(266.70 mm, 209.55 mm): Symbol C17 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(266.70 mm, 209.55 mm): Symbol C17 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(266.70 mm, 213.36 mm): Symbol #PWR049 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(270.51 mm, 52.07 mm): Symbol C5 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(270.51 mm, 52.07 mm): Symbol C5 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(270.51 mm, 55.88 mm): Symbol #PWR020 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(271.78 mm, 127.00 mm): Symbol Q1 Pin 3 [D, Unspecified, Line]
+    @(276.86 mm, 114.30 mm): Symbol C14 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(271.78 mm, 137.16 mm): Symbol Q1 Pin 2 [S, Unspecified, Line]
+    @(271.78 mm, 140.97 mm): Symbol R16 Pin 1 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(271.78 mm, 144.78 mm): Symbol R16 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(271.78 mm, 144.78 mm): Symbol R16 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(271.78 mm, 148.59 mm): Symbol #PWR041 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(274.32 mm, 132.08 mm): Symbol Q1 [AO3400A]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(274.32 mm, 132.08 mm): Symbol Q1 [AO3400A]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(276.86 mm, 110.49 mm): Symbol C14 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(276.86 mm, 110.49 mm): Symbol C14 [C]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(276.86 mm, 209.55 mm): Symbol C18 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(276.86 mm, 209.55 mm): Symbol C18 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(276.86 mm, 213.36 mm): Symbol #PWR048 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(279.40 mm, 52.07 mm): Symbol C6 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(279.40 mm, 52.07 mm): Symbol C6 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(279.40 mm, 55.88 mm): Symbol #PWR021 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(279.40 mm, 132.08 mm): Symbol Q1 Pin 1 [G, Unspecified, Line]
+    @(293.37 mm, 132.08 mm): Symbol R15 Pin 1 [Passive, Line]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(287.02 mm, 48.26 mm): Symbol #PWR018 [+3V3]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(287.02 mm, 101.60 mm): Symbol D2 Pin 2 [A, Unspecified, Line]
+    @(276.86 mm, 106.68 mm): Symbol C14 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(287.02 mm, 120.65 mm): Symbol D3 Pin 2 [A, Unspecified, Line]
+    @(276.86 mm, 114.30 mm): Symbol C14 Pin 1 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(287.02 mm, 209.55 mm): Symbol C13 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(287.02 mm, 209.55 mm): Symbol C13 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(287.02 mm, 213.36 mm): Symbol #PWR047 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(292.10 mm, 101.60 mm): Symbol D2 [MBR0530_C475718]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(292.10 mm, 101.60 mm): Symbol D2 [MBR0530_C475718]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(292.10 mm, 120.65 mm): Symbol D3 [MBR0530_C475718]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(292.10 mm, 120.65 mm): Symbol D3 [MBR0530_C475718]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(297.18 mm, 101.60 mm): Symbol D2 Pin 1 [K, Unspecified, Line]
+    @(300.99 mm, 101.60 mm): Symbol #PWR039 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(297.18 mm, 120.65 mm): Symbol D3 Pin 1 [K, Unspecified, Line]
+    @(325.12 mm, 186.69 mm): Symbol J2 Pin 21 [21, Unspecified, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(297.18 mm, 132.08 mm): Symbol R15 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(297.18 mm, 132.08 mm): Symbol R15 [R]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(297.18 mm, 209.55 mm): Symbol C19 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(297.18 mm, 209.55 mm): Symbol C19 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(297.18 mm, 213.36 mm): Symbol #PWR046 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(299.72 mm, 38.10 mm): Symbol #PWR022 [+BATT]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(299.72 mm, 41.91 mm): Symbol R5 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(299.72 mm, 41.91 mm): Symbol R5 [R]
+[footprint_link_issues]: 当前配置中不包含封装库 'Resistor_SMD'
+    ; warning
+    @(299.72 mm, 54.61 mm): Symbol R6 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(299.72 mm, 54.61 mm): Symbol R6 [R]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(299.72 mm, 58.42 mm): Symbol #PWR023 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(300.99 mm, 101.60 mm): Symbol #PWR039 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(303.53 mm, 132.08 mm): Symbol #PWR040 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(307.34 mm, 146.05 mm): Symbol #PWR042 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(307.34 mm, 209.55 mm): Symbol C20 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(307.34 mm, 209.55 mm): Symbol C20 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(307.34 mm, 213.36 mm): Symbol #PWR045 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(309.88 mm, 52.07 mm): Symbol C7 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(309.88 mm, 52.07 mm): Symbol C7 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(309.88 mm, 55.88 mm): Symbol #PWR024 [GND]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(313.69 mm, 146.05 mm): Symbol C15 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(313.69 mm, 146.05 mm): Symbol C15 [C]
+[footprint_link_issues]: 当前配置中不包含封装库 'Capacitor_SMD'
+    ; warning
+    @(317.50 mm, 209.55 mm): Symbol C21 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'Device'
+    ; warning
+    @(317.50 mm, 209.55 mm): Symbol C21 [C]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(317.50 mm, 213.36 mm): Symbol #PWR044 [GND]
+[lib_symbol_issues]: 当前配置不包含符号库 'power'
+    ; warning
+    @(320.04 mm, 153.67 mm): Symbol #PWR043 [GND]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 138.43 mm): Symbol J2 Pin 2 [2, Unspecified, Line]
+    @(293.37 mm, 132.08 mm): Symbol R15 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 140.97 mm): Symbol J2 Pin 3 [3, Unspecified, Line]
+    @(271.78 mm, 140.97 mm): Symbol R16 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 146.05 mm): Symbol J2 Pin 5 [5, Unspecified, Line]
+    @(317.50 mm, 146.05 mm): Symbol C15 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(325.12 mm, 153.67 mm): Symbol J2 Pin 8 [8, Unspecified, Line]
+    @(320.04 mm, 153.67 mm): Symbol #PWR043 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 156.21 mm): Symbol J2 Pin 9 [9, Unspecified, Line]
+    @(222.25 mm, 228.60 mm): Symbol TP4 Pin 1 [1, Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 158.75 mm): Symbol J2 Pin 10 [10, Unspecified, Line]
+    @(205.74 mm, 228.60 mm): Symbol TP3 Pin 1 [1, Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 161.29 mm): Symbol J2 Pin 11 [11, Unspecified, Line]
+    @(144.78 mm, 228.60 mm): Symbol J3 Pin 2 [Pin_2, Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 163.83 mm): Symbol J2 Pin 12 [12, Unspecified, Line]
+    @(144.78 mm, 182.88 mm): Symbol R14 Pin 2 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(325.12 mm, 166.37 mm): Symbol J2 Pin 13 [13, Unspecified, Line]
+    @(64.77 mm, 182.88 mm): Symbol U1 Pin 20 [IO6, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(325.12 mm, 168.91 mm): Symbol J2 Pin 14 [14, Unspecified, Line]
+    @(64.77 mm, 185.42 mm): Symbol U1 Pin 21 [IO7, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Unspecified 的引脚已连接
+    ; warning
+    @(325.12 mm, 171.45 mm): Symbol J2 Pin 15 [15, Unspecified, Line]
+    @(325.12 mm, 173.99 mm): Symbol J2 Pin 16 [16, Unspecified, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(325.12 mm, 173.99 mm): Symbol J2 Pin 16 [16, Unspecified, Line]
+    @(243.84 mm, 173.99 mm): Symbol #PWR052 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Power input 的引脚已连接
+    ; warning
+    @(325.12 mm, 176.53 mm): Symbol J2 Pin 17 [17, Unspecified, Line]
+    @(320.04 mm, 153.67 mm): Symbol #PWR043 Pin 1 [Power input, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 179.07 mm): Symbol J2 Pin 18 [18, Unspecified, Line]
+    @(266.70 mm, 205.74 mm): Symbol C17 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 184.15 mm): Symbol J2 Pin 20 [20, Unspecified, Line]
+    @(276.86 mm, 205.74 mm): Symbol C18 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 186.69 mm): Symbol J2 Pin 21 [21, Unspecified, Line]
+    @(287.02 mm, 205.74 mm): Symbol C13 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 189.23 mm): Symbol J2 Pin 22 [22, Unspecified, Line]
+    @(297.18 mm, 205.74 mm): Symbol C19 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 191.77 mm): Symbol J2 Pin 23 [23, Unspecified, Line]
+    @(307.34 mm, 205.74 mm): Symbol C20 Pin 1 [Passive, Line]
+[pin_to_pin]: 类型为 Unspecified 和 Passive 的引脚已连接
+    ; warning
+    @(325.12 mm, 194.31 mm): Symbol J2 Pin 24 [24, Unspecified, Line]
+    @(317.50 mm, 205.74 mm): Symbol C21 Pin 1 [Passive, Line]
+[footprint_link_issues]: 当前配置中不包含封装库 'lcsc'
+    ; warning
+    @(330.20 mm, 165.10 mm): Symbol J2 [FPC-05FB-24PH20]
+[lib_symbol_issues]: 当前配置不包含符号库 'lcsc'
+    ; warning
+    @(330.20 mm, 165.10 mm): Symbol J2 [FPC-05FB-24PH20]
+
+ ** ERC messages: 282  Errors 0  Warnings 282
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

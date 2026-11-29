@@ -1,0 +1,26 @@
+** Drc report for thermo_clock.kicad_pcb **
+** Created on 2026-11-26T20:16:19 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 2 DRC violations **
+[hole_clearance]: 孔间距违规 (<电路板配置> 中的 "孔" 约束 间距 0.2000 mm; 实际 0.1812 mm)
+    Rule: <电路板配置> 中的 "孔" 约束; error
+    @(182.1200 mm, 161.2000 mm): Pad A1B12 [GND] of J1 on F.Cu
+    @(183.2000 mm, 160.8900 mm): NPTH pad of J1
+[hole_clearance]: 孔间距违规 (<电路板配置> 中的 "孔" 约束 间距 0.2000 mm; 实际 0.1812 mm)
+    Rule: <电路板配置> 中的 "孔" 约束; error
+    @(182.1200 mm, 154.8000 mm): Pad B1A12 [GND] of J1 on F.Cu
+    @(183.2000 mm, 155.1100 mm): NPTH pad of J1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

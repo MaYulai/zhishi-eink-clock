@@ -1,0 +1,8 @@
+删除伸出板边/压焊盘的封装丝印 84
+import ses True
+清理悬空线头/过孔 8
+45° 倒角 48 处，放不下跳过 4 处
+缝合孔 272 （GND 过孔总数 285 ）
+丝印摆放：放不下而隐藏 ['L1:L1', 'D1:D1', 'D2:D2', 'D3:D3', 'C12:C12']
+剩余直角/锐角拐弯 1 [(175.65, 148.986, 'PROG')]
+saved C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw_v21\thermo_clock.kicad_pcb tracks 1034

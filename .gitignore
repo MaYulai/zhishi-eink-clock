@@ -1,0 +1,24 @@
+# 编译 / 缓存
+**/__pycache__/
+fw/build/
+v1/fw/build/
+**/build.log
+# 小智固件是上游开源仓库的克隆（1.2GB），不进本仓库；改动见 fw2/patch/
+fw2/xiaozhi/
+fw2/out/
+# 生成物（gen_case.py / export_*.py / assembly_views.py 可重新生成）
+mech/out/views/_stl/
+mech/out*/*.step
+mech/out*/*.stl
+!mech/out*/print/*.stl
+v1/mech/out/*.step
+v1/mech/out/pcba_in_case.stl
+# 规格书 PDF（笔记本 Datasheet_From_Claude 另有存档）
+in/datasheets/
+# 打包重复件
+out/ZhiShi_V2_KiCad.zip
+# KiCad 备份 / 锁文件
+*-backups/
+*.lck
+fp-info-cache
+~*

@@ -1,0 +1,76 @@
+power class added: ['VBUS', 'VBAT', '3V3', 'GND', 'EPD_SW', 'PREVGH', 'PREVGL', 'EPD_NEG', 'EPD_RESE']
+C:/Users/myl/Claude_Work/tools/freerouting\jdk-21.0.13+9-jre\bin\java.exe -jar C:/Users/myl/Claude_Work/tools/freerouting\freerouting.jar -de C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw\route\thermo_clock_pw.dsn -do C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw\route\thermo_clock.ses -mp 30 --router.max_passes=60 --gui.enabled=false
+069b1' was completed in 0.78 seconds with the score of 954.08 (18 unrouted), using 441654.34 CPU seconds and 724656 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.8",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1881.0,
+      "y": -999.0,
+      "width": 999.0,
+      "height": -1741.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 882.0,
+      "height": 742.0
+    }
+  },
+  "layers": {
+    "total_count": 2,
+    "signal_count": 2
+  },
+  "items": {
+    "total_count": 948,
+    "trace_count": 311,
+    "via_count": 60,
+    "conduction_area_count": 0,
+    "drill_item_count": 224,
+    "pin_count": 0,
+    "component_count": 334,
+    "other_count": 19
+  },
+  "components": {
+    "total_count": 58
+  },
+  "pads": {
+    "total_count": 224
+  },
+  "nets": {
+    "total_count": 36,
+    "class_count": 3
+  },
+  "connections": {
+    "maximum_count": 531,
+    "incomplete_count": 18
+  },
+  "traces": {
+    "total_count": 311,
+    "total_segment_count": 688,
+    "total_length": 18771.732,
+    "total_weighted_length": 1747686.4,
+    "average_length": 60.359264,
+    "total_vertical_length": 5892.332,
+    "total_horizontal_length": 8389.774,
+    "total_angled_length": 5819.4355
+  },
+  "bends": {
+    "total_count": 377,
+    "90_degree_count": 36,
+    "45_degree_count": 338,
+    "other_angle_count": 3
+  },
+  "vias": {
+    "total_count": 60,
+    "through_hole_count": 60,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 0
+  }
+}
+
+SES exists: True

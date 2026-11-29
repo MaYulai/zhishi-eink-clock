@@ -1,0 +1,76 @@
+classes: [('power', 500), ('mid', 300), ('adc', 250)]
+C:/Users/myl/Claude_Work/tools/freerouting\jdk-21.0.13+9-jre\bin\java.exe -jar C:/Users/myl/Claude_Work/tools/freerouting\freerouting.jar -de C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw_v21\route\thermo_clock_pw.dsn -do C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw_v21\route\thermo_clock.ses -mp 200 --router.max_passes=200 --router.optimizer.enabled=false --router.automatic_neckdown=true --gui.enabled=false
+76def4218e17c' was completed in 0.25 seconds with the score of 988.37 (4 unrouted), using 42460.66 CPU seconds and 274082 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.8",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1881.0,
+      "y": -999.0,
+      "width": 999.0,
+      "height": -1741.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 882.0,
+      "height": 742.0
+    }
+  },
+  "layers": {
+    "total_count": 2,
+    "signal_count": 2
+  },
+  "items": {
+    "total_count": 1340,
+    "trace_count": 644,
+    "via_count": 71,
+    "conduction_area_count": 0,
+    "drill_item_count": 252,
+    "pin_count": 0,
+    "component_count": 341,
+    "other_count": 32
+  },
+  "components": {
+    "total_count": 69
+  },
+  "pads": {
+    "total_count": 252
+  },
+  "nets": {
+    "total_count": 50,
+    "class_count": 5
+  },
+  "connections": {
+    "maximum_count": 887,
+    "incomplete_count": 4
+  },
+  "traces": {
+    "total_count": 644,
+    "total_segment_count": 658,
+    "total_length": 21559.72,
+    "total_weighted_length": 7626.0586,
+    "average_length": 33.477825,
+    "total_vertical_length": 6108.877,
+    "total_horizontal_length": 10337.33,
+    "total_angled_length": 5554.26
+  },
+  "bends": {
+    "total_count": 14,
+    "90_degree_count": 13,
+    "45_degree_count": 1,
+    "other_angle_count": 0
+  },
+  "vias": {
+    "total_count": 71,
+    "through_hole_count": 71,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 0
+  }
+}
+
+SES exists: True

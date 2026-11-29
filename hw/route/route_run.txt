@@ -1,0 +1,76 @@
+power class added: ['VBUS', 'VBAT', '3V3', 'GND', 'EPD_SW', 'PREVGH', 'PREVGL', 'EPD_NEG', 'EPD_RESE', 'SPK_P', 'SPK_N']
+C:/Users/myl/Claude_Work/tools/freerouting\jdk-21.0.13+9-jre\bin\java.exe -jar C:/Users/myl/Claude_Work/tools/freerouting\freerouting.jar -de C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw\route\thermo_clock_pw.dsn -do C:\Users\myl\Claude_Work\projects\eink-thermo-clock\hw\route\thermo_clock.ses -mp 100 --router.max_passes=100 --router.optimizer.enabled=false --gui.enabled=false
+77d4909b' was completed in 0.21 seconds with the score of 981.25 (3 unrouted), using 33138.66 CPU seconds and 203255 MB memory.
+{
+  "host": "KiCad's Pcbnew,10.0.8",
+  "unit": "mm",
+  "board": {
+    "bounding_box": {
+      "x": 1881.0,
+      "y": -999.0,
+      "width": 999.0,
+      "height": -1741.0
+    },
+    "size": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 882.0,
+      "height": 742.0
+    }
+  },
+  "layers": {
+    "total_count": 2,
+    "signal_count": 2
+  },
+  "items": {
+    "total_count": 1076,
+    "trace_count": 304,
+    "via_count": 69,
+    "conduction_area_count": 0,
+    "drill_item_count": 255,
+    "pin_count": 0,
+    "component_count": 425,
+    "other_count": 23
+  },
+  "components": {
+    "total_count": 69
+  },
+  "pads": {
+    "total_count": 255
+  },
+  "nets": {
+    "total_count": 50,
+    "class_count": 3
+  },
+  "connections": {
+    "maximum_count": 548,
+    "incomplete_count": 3
+  },
+  "traces": {
+    "total_count": 304,
+    "total_segment_count": 732,
+    "total_length": 21296.021,
+    "total_weighted_length": 1134335.2,
+    "average_length": 70.052704,
+    "total_vertical_length": 5552.135,
+    "total_horizontal_length": 9424.518,
+    "total_angled_length": 6968.256
+  },
+  "bends": {
+    "total_count": 428,
+    "90_degree_count": 55,
+    "45_degree_count": 371,
+    "other_angle_count": 2
+  },
+  "vias": {
+    "total_count": 69,
+    "through_hole_count": 69,
+    "blind_count": 0,
+    "buried_count": 0
+  },
+  "clearance_violations": {
+    "total_count": 0
+  }
+}
+
+SES exists: True
