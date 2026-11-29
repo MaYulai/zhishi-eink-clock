@@ -691,7 +691,7 @@ index 0000000..f620498
 +DECLARE_BOARD(ZhishiBoard);
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.c b/main/boards/zhishi-s3-eink/zs_clock.c
 new file mode 100644
-index 0000000..3452bdd
+index 0000000..d24dab6
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.c
 @@ -0,0 +1,384 @@
@@ -884,7 +884,7 @@ index 0000000..3452bdd
 +    }
 +    {   // 自热量一阶模型（用 RTC 时间，不受对时跳变影响）
 +        int64_t t_us = esp_rtc_get_time_us();
-+        float dt = S.heat_us ? (t_us - S.heat_us) / 1e6f : 86400;
++        float dt = S.heat_us ? (t_us - S.heat_us) / 1e6f : 0;   // 第一次：从当前估计值（上电为 0）开始
 +        if (dt < 0 || dt > 86400) dt = 86400;
 +        float target = app_running ? T_OFFSET_AWAKE : 0.0f;
 +        S.heat = target + (S.heat - target) * expf(-dt / T_TAU);
