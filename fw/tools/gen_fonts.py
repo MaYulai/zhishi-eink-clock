@@ -11,6 +11,8 @@ WINF = "C:/Windows/Fonts/"
 
 CJK = "室外月日周一二三四五六最高低上午下配网模式请用手机连接热点浏览器打开同步时间失败成功长按设置键正在中电量不足充"
 ASCII = "".join(chr(c) for c in range(32, 127))
+GB1 = "".join(bytes([a, b]).decode("gb2312") for a in range(0xB0, 0xD8) for b in range(0xA1, 0xFF)
+              if not (a == 0xD7 and b > 0xF9))   # GB2312 一级汉字 B0A1~D7F9
 
 
 def bahn(size, var=b"SemiBold Condensed"):
@@ -28,6 +30,8 @@ FONTS = [  # 名字, 字体, 字符集
     ("font_unit", bahn(26, b"SemiBold"), "°CF%RH"),
     ("font_s", ImageFont.truetype(WINF + "msyhbd.ttc", 20), ASCII + CJK + "°"),
     ("font_xs", ImageFont.truetype(WINF + "msyh.ttc", 15), ASCII + CJK + "°"),
+    # 底部“北京今日 …”一行与低电量提示：18px，含 GB2312 一级常用字 3755 个（任意城市名都能显示）
+    ("font_od", ImageFont.truetype(WINF + "msyh.ttc", 18), ASCII + CJK + "°，" + GB1),
 ]
 
 
@@ -53,7 +57,7 @@ def glyph(font, ch):
 def main():
     c_lines = ['// 由 tools/gen_fonts.py 生成，勿手改', '#include "fonts.h"', ""]
     h_lines = ["// 由 tools/gen_fonts.py 生成，勿手改", "#pragma once", "#include <stdint.h>", "",
-               "typedef struct { uint32_t cp; uint16_t off; uint8_t w, h; int8_t xoff, yoff; uint8_t adv; } glyph_t;",
+               "typedef struct { uint32_t cp; uint32_t off; uint8_t w, h; int8_t xoff, yoff; uint8_t adv; } glyph_t;",
                "typedef struct { const glyph_t *g; uint16_t n; const uint8_t *bits; uint8_t line_h; } font_t;", ""]
     total = 0
     preview = {}
@@ -67,7 +71,7 @@ def main():
         if name == "font_time":   # 大时间的冒号与数字竖直居中（Bahnschrift 的冒号偏下）
             d = next(g for g in gs if g["cp"] == ord("0")); c = next(g for g in gs if g["cp"] == ord(":"))
             c["yoff"] += round((d["yoff"] + d["h"] / 2) - (c["yoff"] + c["h"] / 2))
-        assert len(blob) < 65536, name
+        assert len(blob) < (1 << 31), name
         total += len(blob)
         c_lines.append(f"static const uint8_t {name}_bits[{len(blob)}] = {{")
         for i in range(0, len(blob), 24):
