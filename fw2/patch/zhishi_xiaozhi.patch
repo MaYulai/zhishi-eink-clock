@@ -586,10 +586,10 @@ index 0000000..be06149
 +DECLARE_BOARD(ZhishiBoard);
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.c b/main/boards/zhishi-s3-eink/zs_clock.c
 new file mode 100644
-index 0000000..880fa59
+index 0000000..a6d4159
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.c
-@@ -0,0 +1,281 @@
+@@ -0,0 +1,287 @@
 +// 知时 V2 时钟快速路径：电池供电时，每分钟由 RTC 定时器唤醒 → 读 SHT40 → 局刷 → 深睡，约 1 秒内完成，
 +// 不连 WiFi、不初始化音频。整点全刷一次防残影。时间由小智启动时从服务器同步（外部 32.768k 晶振计时）。
 +// 按键：设置键 短按=启动小智（顺便对时），长按 3 秒=小智配网；切换键 短按=℃/℉，长按 2 秒=12/24 小时制；
@@ -607,6 +607,7 @@ index 0000000..880fa59
 +#include "zs_weather.h"
 +#include "driver/gpio.h"
 +#include "esp_sleep.h"
++#include "driver/rtc_io.h"
 +#include "soc/rtc.h"
 +#include "esp_log.h"
 +#include "nvs_flash.h"
@@ -667,7 +668,9 @@ index 0000000..880fa59
 +    gpio_config_t c = {.pin_bit_mask = (1ULL << PIN_KEY_SET) | (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK) |
 +                                       (1ULL << PIN_VBUS_DET),
 +                       .mode = GPIO_MODE_INPUT};
-+    gpio_config(&c);   // 板上 100k 上拉 / VBUS 分压
++    gpio_config(&c);   // VBUS 有分压
++    // 三个键再开内部上拉：实测切换/说话键不开内部上拉时，深睡底电流多 0.12mA（2026-11-29 诊断4）
++    gpio_pullup_en(PIN_KEY_SET); gpio_pullup_en(PIN_KEY_MODE); gpio_pullup_en(PIN_KEY_TALK);
 +}
 +
 +static bool down(int pin) { return gpio_get_level(pin) == 0; }
@@ -793,6 +796,9 @@ index 0000000..880fa59
 +    esp_sleep_enable_ext1_wakeup_io((1ULL << PIN_KEY_SET) | (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK),
 +                                    ESP_EXT1_WAKEUP_ANY_LOW);
 +    esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);     // 插上 USB 立刻醒来进入唤醒词模式
++    // 深睡时三个键的 RTC 脚：内部上拉开、下拉关。不开上拉时底电流 0.14mA，开了 0.02mA（诊断4 实测）
++    const int keys[] = {PIN_KEY_SET, PIN_KEY_MODE, PIN_KEY_TALK};
++    for (int i = 0; i < 3; i++) { rtc_gpio_pullup_en(keys[i]); rtc_gpio_pulldown_dis(keys[i]); }
 +    ESP_LOGI(TAG, "deep sleep %lld ms", us / 1000);
 +    esp_deep_sleep_start();
 +}
@@ -912,10 +918,10 @@ index 0000000..f0b3786
 +#endif
 diff --git a/main/boards/zhishi-s3-eink/zs_diag.c b/main/boards/zhishi-s3-eink/zs_diag.c
 new file mode 100644
-index 0000000..bd63774
+index 0000000..d5b789c
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_diag.c
-@@ -0,0 +1,85 @@
+@@ -0,0 +1,87 @@
 +// 睡眠底电流诊断（只在临时诊断固件里编译：定义 ZS_SLEEP_DIAG）。
 +// 每按一次设置键换一种方案（累加），屏上显示方案号；不定时唤醒，万用表读稳定底电流。插着 USB 时保持唤醒，方便重新烧录。
 +#ifdef ZS_SLEEP_DIAG
@@ -935,16 +941,13 @@ index 0000000..bd63774
 +static uint8_t fb[EPD_W / 8 * EPD_H];
 +#include "driver/rtc_io.h"
 +#include "zs_sensors.h"
-+#define NV 8
++#define NV 5
 +static const char *DESC[NV] = {
-+    "0 基线：局刷+屏模式2（上次0.02）",
-+    "1 基线 + 读温湿度 SHT40",
-+    "2 基线 + 读电池电压 ADC",
-+    "3 基线 + 读片内温度后关掉",
-+    "4 基线 + 读片内温度不关",
-+    "5 基线 + 三个键都能唤醒",
-+    "6 基线 + 定时唤醒(10分钟)",
-+    "7 全部（=正式版睡前状态）",
++    "0 基线：只设置键唤醒",
++    "1 三键唤醒（上下拉都关）",
++    "2 只设置键 + 定时唤醒",
++    "3 三键+定时，内部上拉开、下拉关",
++    "4 三键唤醒，14/21脚不配置（=诊断3方案5）",
 +};
 +
 +void zs_sleep_diag(void)
@@ -952,21 +955,26 @@ index 0000000..bd63774
 +    esp_sleep_wakeup_cause_t c = esp_sleep_get_wakeup_cause();
 +    rtc_gpio_hold_dis(PIN_EPD_RST);
 +    rtc_gpio_deinit(PIN_EPD_RST);
-+    if (d_magic != 0xD1A60003u) { d_magic = 0xD1A60003u; d_var = 0; }
++    if (d_magic != 0xD1A60004u) { d_magic = 0xD1A60004u; d_var = 0; }
 +    else if (c == ESP_SLEEP_WAKEUP_EXT1 && gpio_get_level(PIN_VBUS_DET) == 0) d_var = (d_var + 1) % NV;
 +    gpio_config_t io = {.pin_bit_mask = (1ULL << PIN_VBUS_DET) | (1ULL << PIN_KEY_SET), .mode = GPIO_MODE_INPUT};
 +    gpio_config(&io);
 +    bool partial = true, mode2 = true, rst_low = false;
 +    unsigned v = d_var;
-+    float tt = 0, rh = 0;
-+    if (v == 1 || v == 7) sht40_read(&tt, &rh);
-+    if (v == 2 || v == 7) vbat_read();
-+    if (v == 3 || v == 4 || v == 7) chip_temp_read();
-+
++    const int keys[] = {PIN_KEY_SET, PIN_KEY_MODE, PIN_KEY_TALK};
++    for (int i = 0; i < 3; i++) {
++        if (v == 4 && i > 0) continue;
++        rtc_gpio_hold_dis(keys[i]);
++        rtc_gpio_deinit(keys[i]);
++        gpio_reset_pin(keys[i]);
++        gpio_set_direction(keys[i], GPIO_MODE_INPUT);
++        gpio_set_pull_mode(keys[i], GPIO_FLOATING);
++    }
++    gpio_dump_io_configuration(stdout, (1ULL << 2) | (1ULL << 13) | (1ULL << 14) | (1ULL << 21));
 +    epd_init_bus();
 +    gfx_clear(fb);
 +    char b[64];
-+    snprintf(b, sizeof b, "睡眠诊断3  方案 %lu", (unsigned long)d_var);
++    snprintf(b, sizeof b, "睡眠诊断4  方案 %lu", (unsigned long)d_var);
 +    gfx_text(fb, &font_s, 200, 70, b, 1);
 +    gfx_text(fb, &font_od, 200, 120, DESC[d_var], 1);
 +    gfx_text(fb, &font_od, 200, 180, "拔掉 USB，等 10 秒后读万用表", 1);
@@ -991,10 +999,10 @@ index 0000000..bd63774
 +        rtc_gpio_set_level(PIN_EPD_RST, 0);
 +        rtc_gpio_hold_en(PIN_EPD_RST);
 +    }
-+    if (v == 3 || v == 7) zs_sleep_prepare();
 +    uint64_t km = 1ULL << PIN_KEY_SET;
-+    if (v == 5 || v == 7) km |= (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK);
-+    if (v == 6 || v == 7) esp_sleep_enable_timer_wakeup(600 * 1000000ULL);
++    if (v == 1 || v == 3 || v == 4) km |= (1ULL << PIN_KEY_MODE) | (1ULL << PIN_KEY_TALK);
++    if (v == 2 || v == 3) esp_sleep_enable_timer_wakeup(600 * 1000000ULL);
++    if (v == 3) for (int i = 0; i < 3; i++) { rtc_gpio_pullup_en(keys[i]); rtc_gpio_pulldown_dis(keys[i]); }
 +    esp_sleep_enable_ext1_wakeup_io(km, ESP_EXT1_WAKEUP_ANY_LOW);
 +    esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);
 +    ESP_LOGI("diag", "方案 %lu 进入深睡", (unsigned long)d_var);
