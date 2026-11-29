@@ -367,10 +367,10 @@ index 0000000..cef9ea3
 +};
 diff --git a/main/boards/zhishi-s3-eink/zhishi_board.cc b/main/boards/zhishi-s3-eink/zhishi_board.cc
 new file mode 100644
-index 0000000..be06149
+index 0000000..1a3e69b
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zhishi_board.cc
-@@ -0,0 +1,213 @@
+@@ -0,0 +1,215 @@
 +// 知时 V2 板级支持：ESP32-S3 + 4.2 寸墨水屏 + PDM 麦克风 + MAX98357A
 +// 电源策略：
 +//   插着 USB：一直运行小智，唤醒词“Hi 小知”（自定义 MultiNet 命令词），屏显示小智界面；
@@ -518,7 +518,9 @@ index 0000000..be06149
 +        }
 +        bool in_chat = state == kDeviceStateListening || state == kDeviceStateSpeaking ||
 +                       state == kDeviceStateConnecting || state == kDeviceStateUpgrading;
-+        if (self->idle_s_ >= 15 || (!in_chat && self->busy_s_ >= 300)) {
++        // 今天的天气还没取到（如断电重启）：多等一会儿让后台取完再睡
++        int idle_max = zs_clock_outdoor_missing() ? 45 : 15;
++        if (self->idle_s_ >= idle_max || (!in_chat && self->busy_s_ >= 300)) {
 +            self->sleeping_ = true;
 +            app.Schedule([self]() { self->GoToSleep(); });
 +        }
@@ -586,10 +588,10 @@ index 0000000..be06149
 +DECLARE_BOARD(ZhishiBoard);
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.c b/main/boards/zhishi-s3-eink/zs_clock.c
 new file mode 100644
-index 0000000..a6d4159
+index 0000000..53f3b7e
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.c
-@@ -0,0 +1,287 @@
+@@ -0,0 +1,308 @@
 +// 知时 V2 时钟快速路径：电池供电时，每分钟由 RTC 定时器唤醒 → 读 SHT40 → 局刷 → 深睡，约 1 秒内完成，
 +// 不连 WiFi、不初始化音频。整点全刷一次防残影。时间由小智启动时从服务器同步（外部 32.768k 晶振计时）。
 +// 按键：设置键 短按=启动小智（顺便对时），长按 3 秒=小智配网；切换键 短按=℃/℉，长按 2 秒=12/24 小时制；
@@ -607,6 +609,7 @@ index 0000000..a6d4159
 +#include "zs_weather.h"
 +#include "driver/gpio.h"
 +#include "esp_sleep.h"
++#include "esp_rtc_time.h"
 +#include "driver/rtc_io.h"
 +#include "soc/rtc.h"
 +#include "esp_log.h"
@@ -616,10 +619,11 @@ index 0000000..a6d4159
 +#include "freertos/task.h"
 +
 +static const char *TAG = "zs_clock";
-+#define MAGIC 0x5A485335u
++#define MAGIC 0x5A485336u
 +#define VBAT_LOW   3.55f    // 约剩 10%：右上角“电量低”
 +#define VBAT_EMPTY 3.40f    // 再低 3.3V 稳压就保不住：显示“电量不足”后不再定时唤醒   // 结构体改过就换，冷启动重置
 +#define T_OFFSET_USB 3.6f   // 插 USB 常开小智时板子自热，SHT40 偏高。2026-11-29 用户实测：先 +1.6，热透/连 WiFi 后要再降 2 → 3.6（临时固定值，待按片内温度做动态补偿）
++#define T_TAU 1200.0f       // 板子升温/降温时间常数（秒）：插拔 USB 后补偿量按指数渐变，不再一步跳到 3.6 或 0
 +#define TIME_VALID 1735689600   // 2025-01-01
 +#define SYNC_PERIOD (30 * 86400) // 电池模式下每 30 天联网对时一次（32.768k 晶振 ±20ppm，30 天最多差约 1 分钟）
 +
@@ -637,6 +641,10 @@ index 0000000..a6d4159
 +    time_t last_app;            // 上次从服务器对时成功的时间
 +    uint16_t partial_cnt;
 +    bool wifi_config;           // 设置键长按：启动后进配网
++    float heat;                 // 估计的自热量（℃）：插 USB 时向 T_OFFSET_USB 爬升，拔掉后向 0 衰减
++    int64_t heat_us;            // 上次更新 heat 的 RTC 时间（µs，深睡不清零）
++    int od_try_key;             // 电池模式取天气：当天已试次数对应的日期
++    uint8_t od_tries;
 +} rtc_state_t;
 +
 +RTC_DATA_ATTR static rtc_state_t S;
@@ -712,9 +720,17 @@ index 0000000..a6d4159
 +    if (cur->sensor_ok && zs_vbus_present()) {   // 标定日志：原始值 + 片内温度 + 状态，每次画时钟页记一条
 +        ESP_LOGI(TAG, "CAL raw_t=%.2f raw_rh=%.1f chip=%.1f usb=1 wifi=%d", cur->t, cur->rh, chip_temp_read(), zs_net_up());
 +    }
-+    if (cur->sensor_ok && zs_vbus_present()) {
++    {   // 自热量一阶模型：USB 时目标 T_OFFSET_USB，电池时目标 0，按 T_TAU 指数逼近
++        int64_t t_us = esp_rtc_get_time_us();
++        float dt = S.heat_us ? (t_us - S.heat_us) / 1e6f : 0;
++        if (dt < 0 || dt > 86400) dt = 86400;
++        float target = usb ? T_OFFSET_USB : 0.0f;
++        S.heat = target + (S.heat - target) * expf(-dt / T_TAU);
++        S.heat_us = t_us;
++    }
++    if (cur->sensor_ok && S.heat > 0.05f) {
 +        // 自热补偿：温度减偏移；空气含水量不变，相对湿度按饱和水汽压比换算（Magnus）
-+        float tm = cur->t, tt = tm - T_OFFSET_USB;
++        float tm = cur->t, tt = tm - S.heat;
 +        float r = expf(17.62f * tm / (243.12f + tm)) / expf(17.62f * tt / (243.12f + tt));
 +        cur->t = tt;
 +        cur->rh = cur->rh * r > 100.0f ? 100.0f : cur->rh * r;
@@ -766,6 +782,12 @@ index 0000000..a6d4159
 +    if (now <= TIME_VALID) return false;
 +    if (S.magic != MAGIC) return true;
 +    return S.od_key != today_key(now) || now - S.od_time > 3 * 3600;
++}
++
++bool zs_clock_outdoor_missing(void)
++{
++    time_t now = time(NULL);
++    return now > TIME_VALID && (S.magic != MAGIC || S.od_key != today_key(now));
 +}
 +
 +void zs_clock_set_outdoor(float tmin, float tmax, float hmin, float hmax, const char *city)
@@ -860,10 +882,11 @@ index 0000000..a6d4159
 +        ((lt.tm_hour == 3 && lt.tm_min == 0) || now - S.last_app > SYNC_PERIOD + 86400)) return;
 +    if (now <= TIME_VALID && now - S.last_app >= 3600) return;
 +
-+    // 每天凌晨 03:00~06:30 每半小时一次，今天的室外天气还没有就只连 WiFi 取一次（不启动小智；电量太低不取）
-+    if (now > TIME_VALID && lt.tm_hour >= 3 && lt.tm_hour <= 6 && lt.tm_min % 30 == 0 &&
-+        S.od_key != today_key(now) && vbat_read() > 3.55f) {
-+        zs_weather_quick();
++    // 今天的室外天气还没有（过了零点、或断电重启后）：每半小时只连 WiFi 取一次，不启动小智；
++    // 每天最多试 8 次，电量太低不取
++    if (now > TIME_VALID && lt.tm_min % 30 == 0 && S.od_key != today_key(now) && vbat_read() > 3.55f) {
++        if (S.od_try_key != today_key(now)) { S.od_try_key = today_key(now); S.od_tries = 0; }
++        if (S.od_tries < 8) { S.od_tries++; zs_weather_quick(); }
 +        now = time(NULL); localtime_r(&now, &lt);
 +    }
 +    // 快速路径只做读传感器 + 刷屏：CPU 240→80MHz 省电（刷新时间由屏决定，不受影响；SPI 用 APB 时钟，速度不变）
@@ -879,10 +902,10 @@ index 0000000..a6d4159
 +}
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.h b/main/boards/zhishi-s3-eink/zs_clock.h
 new file mode 100644
-index 0000000..f0b3786
+index 0000000..3ef499c
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.h
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,34 @@
 +// 知时 时钟/温湿度（沿用 V1 逻辑）：电池供电时每分钟深睡唤醒刷新一次，不启动小智。
 +#pragma once
 +#include <stdint.h>
@@ -902,6 +925,7 @@ index 0000000..f0b3786
 +void zs_clock_set_tz(void);
 +// 切换键：℃/℉、12/24 小时（存 NVS）
 +void zs_on_time_synced(void);              // 服务器对时成功（ota.cc 调用）
++bool zs_clock_outdoor_missing(void);      // 今天的室外天气还没有
 +bool zs_clock_outdoor_due(void);          // 今天的室外天气还没取 / 已超过 3 小时
 +void zs_clock_set_outdoor(float tmin, float tmax, float hmin, float hmax, const char *city);
 +void zs_toggle_unit(void);
