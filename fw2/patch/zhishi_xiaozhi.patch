@@ -691,10 +691,10 @@ index 0000000..f620498
 +DECLARE_BOARD(ZhishiBoard);
 diff --git a/main/boards/zhishi-s3-eink/zs_clock.c b/main/boards/zhishi-s3-eink/zs_clock.c
 new file mode 100644
-index 0000000..d24dab6
+index 0000000..e22c2a2
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_clock.c
-@@ -0,0 +1,384 @@
+@@ -0,0 +1,385 @@
 +// 知时 V2 时钟快速路径。原则：默认待机，联网和小智都是可选项。
 +//
 +// 平时（电池，或插着 USB 但没配网/网不通）：每分钟 RTC 定时唤醒 → 读 SHT40 → 局刷 → 深睡，约 1 秒，
@@ -735,9 +735,10 @@ index 0000000..d24dab6
 +#define MAGIC 0x5A485337u       // 结构体改过就换
 +#define VBAT_LOW   3.55f        // 约剩 10%：右上角“电量低”；也低于此就不联网
 +#define VBAT_EMPTY 3.40f        // 再低 3.3V 稳压就保不住：显示“电量不足”后不再定时唤醒
-+// 自热补偿：小智常开（WiFi + 音频）时板子发热，SHT40 偏高。2026-11-29 用户实测热透后约 3.6℃。
++// 自热补偿：小智常开（WiFi + 音频）时板子发热，SHT40 偏高。
 +// 深睡为主（快速路径）时几乎不发热，补偿目标为 0。两者之间按一阶指数过渡（时间常数 T_TAU）。
-+#define T_OFFSET_AWAKE 3.6f
++// 2026-11-29 晚：用户实测插 USB 常温下显示偏低 0.5℃ → 3.6 改 3.1
++#define T_OFFSET_AWAKE 3.1f
 +#define T_TAU 1200.0f
 +#define NET_RETRY_MIN (30 * 60)       // 轻量联网失败后的首次重试间隔（秒），之后翻倍
 +#define NET_RETRY_MAX (6 * 3600)
