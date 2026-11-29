@@ -115,7 +115,7 @@ index 0000000..b521491
 +}
 diff --git a/main/boards/zhishi-s3-eink/eink_display.cc b/main/boards/zhishi-s3-eink/eink_display.cc
 new file mode 100644
-index 0000000..efc99d8
+index 0000000..8476fdf
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/eink_display.cc
 @@ -0,0 +1,202 @@
@@ -271,7 +271,7 @@ index 0000000..efc99d8
 +}
 +
 +void EinkDisplay::Sleep() {
-+    Cmd(0x10); Data1(0x01);
++    Cmd(0x10); Data1(0x03);   // 深睡 mode2，见 zs_epd.c epd_sleep 的说明
 +}
 +
 +void EinkDisplay::ShowFrame(const uint8_t* fb, bool full) {
@@ -911,14 +911,15 @@ index 0000000..f0b3786
 +#endif
 diff --git a/main/boards/zhishi-s3-eink/zs_diag.c b/main/boards/zhishi-s3-eink/zs_diag.c
 new file mode 100644
-index 0000000..a3b3328
+index 0000000..64809a2
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_diag.c
-@@ -0,0 +1,72 @@
+@@ -0,0 +1,75 @@
 +// 睡眠底电流诊断（只在临时诊断固件里编译：定义 ZS_SLEEP_DIAG）。
 +// 每按一次设置键换一种方案（累加），屏上显示方案号；不定时唤醒，万用表读稳定底电流。插着 USB 时保持唤醒，方便重新烧录。
 +#ifdef ZS_SLEEP_DIAG
 +#include <stdio.h>
++#include <string.h>
 +#include "zs_pins.h"
 +#include "zs_epd.h"
 +#include "zs_gfx.h"
@@ -931,68 +932,70 @@ index 0000000..a3b3328
 +
 +RTC_DATA_ATTR static uint32_t d_magic, d_var;
 +static uint8_t fb[EPD_W / 8 * EPD_H];
-+static const char *DESC[] = {
-+    "0 基线：与正式版相同（只是不定时唤醒）",
-+    "1 + 引脚全部设为输入、不上下拉",
-+    "2 + 关闭 Flash/PSRAM 电源（VDD_SPI）",
-+    "3 + 不用 USB 插入唤醒，关 RTC 外设电源",
++#include "driver/rtc_io.h"
++#define NV 6
++static const char *DESC[NV] = {
++    "0 全刷 + 屏深睡模式1（=上次的方案0）",
++    "1 局刷 + 屏深睡模式1（=正式版）",
++    "2 全刷 + 屏深睡模式2",
++    "3 局刷 + 屏深睡模式2",
++    "4 全刷 + 模式1 + 复位脚保持低",
++    "5 局刷 + 模式2 + 复位脚保持低",
 +};
-+
-+static void pins_float(void)
-+{
-+    const int in_float[] = {47, 48, PIN_EPD_SCK, PIN_EPD_MOSI, PIN_EPD_DC, PIN_EPD_CS, PIN_EPD_RST, PIN_EPD_BUSY, 9};
-+    const int in_pd[] = {38, 39, 40, 10, 11, 12};
-+    for (int i = 0; i < sizeof in_float / sizeof *in_float; i++) {
-+        gpio_reset_pin(in_float[i]);
-+        gpio_set_direction(in_float[i], GPIO_MODE_INPUT);
-+        gpio_set_pull_mode(in_float[i], GPIO_FLOATING);
-+    }
-+    for (int i = 0; i < sizeof in_pd / sizeof *in_pd; i++) {
-+        gpio_reset_pin(in_pd[i]);
-+        gpio_set_direction(in_pd[i], GPIO_MODE_INPUT);
-+        gpio_set_pull_mode(in_pd[i], GPIO_PULLDOWN_ONLY);
-+    }
-+}
 +
 +void zs_sleep_diag(void)
 +{
 +    esp_sleep_wakeup_cause_t c = esp_sleep_get_wakeup_cause();
-+    if (d_magic != 0xD1A60001u) { d_magic = 0xD1A60001u; d_var = 0; }
-+    else if (c == ESP_SLEEP_WAKEUP_EXT1 && gpio_get_level(PIN_VBUS_DET) == 0) d_var = (d_var + 1) % 4;
++    rtc_gpio_hold_dis(PIN_EPD_RST);
++    rtc_gpio_deinit(PIN_EPD_RST);
++    if (d_magic != 0xD1A60002u) { d_magic = 0xD1A60002u; d_var = 0; }
++    else if (c == ESP_SLEEP_WAKEUP_EXT1 && gpio_get_level(PIN_VBUS_DET) == 0) d_var = (d_var + 1) % NV;
 +    gpio_config_t io = {.pin_bit_mask = (1ULL << PIN_VBUS_DET) | (1ULL << PIN_KEY_SET), .mode = GPIO_MODE_INPUT};
 +    gpio_config(&io);
++    bool partial = d_var == 1 || d_var == 3 || d_var == 5;
++    bool mode2 = d_var == 2 || d_var == 3 || d_var == 5;
++    bool rst_low = d_var >= 4;
 +
 +    epd_init_bus();
 +    gfx_clear(fb);
 +    char b[64];
-+    snprintf(b, sizeof b, "睡眠诊断  方案 %lu", (unsigned long)d_var);
++    snprintf(b, sizeof b, "睡眠诊断2  方案 %lu", (unsigned long)d_var);
 +    gfx_text(fb, &font_s, 200, 70, b, 1);
 +    gfx_text(fb, &font_od, 200, 120, DESC[d_var], 1);
 +    gfx_text(fb, &font_od, 200, 180, "拔掉 USB，等 10 秒后读万用表", 1);
 +    gfx_text(fb, &font_od, 200, 215, "按设置键换下一个方案", 1);
 +    gfx_text(fb, &font_od, 200, 250, "插着 USB 时不睡（方便重新烧录）", 1);
 +    epd_full(fb);
-+    epd_sleep();
++    if (partial) {                                   // 再局刷一次（画个小点），最后一次操作是局刷
++        static uint8_t fb2[EPD_W / 8 * EPD_H];
++        memcpy(fb2, fb, sizeof fb2);
++        gfx_rect(fb2, 4, 4, 6, 6, 1);
++        epd_partial(fb, fb2);
++    }
++    epd_sleep_mode(mode2 ? 3 : 1);
 +
 +    while (gpio_get_level(PIN_VBUS_DET)) vTaskDelay(pdMS_TO_TICKS(200));   // 插着 USB：不睡
 +    vTaskDelay(pdMS_TO_TICKS(300));
 +    while (gpio_get_level(PIN_KEY_SET) == 0) vTaskDelay(pdMS_TO_TICKS(20));
 +
-+    if (d_var >= 1) pins_float();
-+    if (d_var >= 2) esp_sleep_pd_config(ESP_PD_DOMAIN_VDDSDIO, ESP_PD_OPTION_OFF);
++    if (rst_low) {
++        rtc_gpio_init(PIN_EPD_RST);
++        rtc_gpio_set_direction(PIN_EPD_RST, RTC_GPIO_MODE_OUTPUT_ONLY);
++        rtc_gpio_set_level(PIN_EPD_RST, 0);
++        rtc_gpio_hold_en(PIN_EPD_RST);
++    }
 +    esp_sleep_enable_ext1_wakeup_io(1ULL << PIN_KEY_SET, ESP_EXT1_WAKEUP_ANY_LOW);
-+    if (d_var >= 3) esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_OFF);
-+    else esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);
++    esp_sleep_enable_ext0_wakeup(PIN_VBUS_DET, 1);
 +    ESP_LOGI("diag", "方案 %lu 进入深睡", (unsigned long)d_var);
 +    esp_deep_sleep_start();
 +}
 +#endif
 diff --git a/main/boards/zhishi-s3-eink/zs_epd.c b/main/boards/zhishi-s3-eink/zs_epd.c
 new file mode 100644
-index 0000000..1c15501
+index 0000000..02161cd
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_epd.c
-@@ -0,0 +1,127 @@
+@@ -0,0 +1,134 @@
 +// GDEY042T81（SSD1683）驱动。命令序列参考 Good Display 规格书与 GxEPD2_420_GDEY042T81。
 +// 等待 BUSY 时 CPU 进入浅睡（约 0.13 mA），不空转。
 +#include "zs_epd.h"
@@ -1116,16 +1119,23 @@ index 0000000..1c15501
 +    cmd(0x20); wait_busy(3000);
 +}
 +
++void epd_sleep_mode(uint8_t m)
++{
++    cmd(0x10); data1(m);          // 1 = 深睡 mode1（RAM 保持），3 = 深睡 mode2（RAM 不保持）
++}
++
++// 深睡用 mode2（RAM 不保持）：2026-11-29 实测 mode1 时屏这一路底电流约 0.16mA（3V3 经 L1/D3 灌进 PREVGH），
++// mode2 降到与拔屏相同（整机 0.02mA）。每次刷新前都硬件复位并重写两块 RAM，不依赖 RAM 保持。
 +void epd_sleep(void)
 +{
-+    cmd(0x10); data1(0x01);       // 深睡 mode1，RAM 保持
++    epd_sleep_mode(0x03);
 +}
 diff --git a/main/boards/zhishi-s3-eink/zs_epd.h b/main/boards/zhishi-s3-eink/zs_epd.h
 new file mode 100644
-index 0000000..0196134
+index 0000000..e053da0
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_epd.h
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,13 @@
 +// GDEY042T81（SSD1683）4.2 寸墨水屏驱动
 +#pragma once
 +#include <stdint.h>
@@ -1138,6 +1148,7 @@ index 0000000..0196134
 +void epd_partial(const uint8_t *old_img, const uint8_t *new_img);
 +// 关模拟电路并进入深睡（RAM 保持）
 +void epd_sleep(void);
++void epd_sleep_mode(uint8_t m);
 diff --git a/main/boards/zhishi-s3-eink/zs_fonts.c b/main/boards/zhishi-s3-eink/zs_fonts.c
 new file mode 100644
 index 0000000..7edd08a
@@ -14631,13 +14642,14 @@ index 0000000..7be4577
 +#define EPD_H 300
 diff --git a/main/boards/zhishi-s3-eink/zs_sensors.c b/main/boards/zhishi-s3-eink/zs_sensors.c
 new file mode 100644
-index 0000000..be17c9f
+index 0000000..80a39f4
 --- /dev/null
 +++ b/main/boards/zhishi-s3-eink/zs_sensors.c
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,106 @@
 +#include "zs_sensors.h"
 +#include "zs_pins.h"
 +#include "driver/i2c_master.h"
++#include "driver/gpio.h"
 +#include "driver/temperature_sensor.h"
 +#include "esp_adc/adc_oneshot.h"
 +#include "esp_adc/adc_cali.h"
@@ -14683,6 +14695,16 @@ index 0000000..be17c9f
 +        i2c_master_bus_rm_device(dev);
 +    }
 +    i2c_del_master_bus(bus);
++    // 释放后 SDA/SCL 设为浮空输入：板上已有 10k 上拉，若留着内部下拉，深睡时每根约 0.06mA
++    // （2026-11-29 正式版比诊断版底电流多 0.12mA，诊断版不读传感器）
++    const int pins[] = {PIN_I2C_SDA, PIN_I2C_SCL};
++    for (int i = 0; i < 2; i++) {
++        gpio_reset_pin(pins[i]);
++        gpio_set_direction(pins[i], GPIO_MODE_INPUT);
++        gpio_set_pull_mode(pins[i], GPIO_FLOATING);
++        gpio_sleep_set_direction(pins[i], GPIO_MODE_INPUT);
++        gpio_sleep_set_pull_mode(pins[i], GPIO_FLOATING);
++    }
 +    return ok;
 +}
 +
