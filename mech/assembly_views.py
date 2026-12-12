@@ -24,7 +24,7 @@ def box(x0, y0, z0, x1, y1, z1):
 P = {}
 P["前壳"] = cq.importers.importStep(os.path.join(OUT, "front_shell.step"))
 P["后盖"] = cq.importers.importStep(os.path.join(OUT, "back_cover.step"))
-P["翻板"] = cq.importers.importStep(os.path.join(OUT, "flap.step"))
+P["翻板"] = G.flap()      # 直接用内存模型：STEP 读回来的翻板做布尔会返回空（剖面图里翻板消失）
 P["PCBA"] = cq.importers.importStep(os.path.join(OUT, "pcba.step")).rotate((0, 0, 0), (0, 1, 0), 180).translate((91.5, 78.0 + DY, 10.0))
 # 屏：玻璃 + 正面可视区黑框示意
 P["墨水屏 4.2寸"] = box(2.0, 4.0 + DY, 10.3, 93.0, 81.0 + DY, 11.5)
@@ -149,7 +149,7 @@ if __name__ == "__main__":
 
     # 1. 整机正面 / 背面（翻板打开）
     items = [(stl(n, w, "a"), COL[n], 1.0) for n, w in asm.items() if n in ("前壳", "后盖", "翻板", "墨水屏 4.2寸")]
-    render(items, os.path.join(VIEWS, "1_整机_正面.png"), 30, 22, title="知时 V2 整机（外壳 v2i，95.8 × 87.7 × 13）")
+    render(items, os.path.join(VIEWS, "1_整机_正面.png"), 30, 22, title="知时 V2 整机（外壳 v2j，95.8 × 87.7 × 13）")
     back = dict(asm); back["翻板"] = flap_open(asm["翻板"])
     items = [(stl(n + "o", w, "b"), COL[n], 1.0) for n, w in back.items() if n in ("前壳", "后盖", "翻板")]
     render(items, os.path.join(VIEWS, "2_整机_背面_支架打开.png"), 210, 18, title="背面：翻板支架打开到限位 35°（整机后仰约 19°），翻开后露出 J3 下载口")

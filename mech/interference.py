@@ -6,6 +6,7 @@ import gen_case as G          # 取 DY（v2f 起屏/PCB 整体上移 DY）
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_v21" if os.environ.get("ZHISHI_PCB") == "V21" else "out")   # V2.1 板配套外壳另出到 out_v21
 case = {n: cq.importers.importStep(os.path.join(OUT, f"{n}.step")).val() for n in ("front_shell", "back_cover", "flap")}
+case["flap"] = G.flap().val()      # STEP 读回来的翻板布尔会返回空，等于没查；用内存模型
 
 pcba = cq.importers.importStep(os.path.join(OUT, "pcba.step"))
 pcba = pcba.rotate((0, 0, 0), (0, 1, 0), 180).translate((91.5, 78.0 + G.DY, 10.0))

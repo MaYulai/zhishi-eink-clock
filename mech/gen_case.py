@@ -38,6 +38,11 @@ CV_T = 1.5
 # v2i：右侧 65 → 73、半宽 5.2 → 4.0：原位置被翻板凹槽（X27.2~67.8，深到 Z2.35）切掉了悬臂根部 X59.8~67.8，
 # 悬臂只剩 2.4mm 宽的根连着；73 处让开凹槽，也让开底壁通风栅（X77.9 起）
 BOT_SNAPS = ((12.0, 5.2), (73.0, 4.0))
+# v2j（2026-12-11 用户）：左右两侧也加卡扣，形状同上下。(中心Y, 半宽)，左右相同。
+# 让开左侧 Type-C/充电灯补厚（到 Y38.3）、右侧通风栅和麦克风孔（到 Y38）、顶部限位凸台（Y83.6 起）
+SIDE_SNAPS = ((47.0, 5.2), (73.0, 5.2))
+USB_FLOOR = 1.2                  # v2j：Type-C 开口处底板厚，原 0.6 打印出来就断；只能往外加（内侧离屏 0.2）
+SPK_WIRE = 7.0                   # v2j：喇叭圈两端出线口宽，原 5
 # v2h：后盖 Z 向硬限位（后盖用力按时力走前壳，不经 PCB 压屏）
 STOP_TOP = 6.6                   # 顶部：前壳挡块下表面 / 后盖凸台顶面
 STOP_TOP_X = ((50.0, 60.0), (84.0, 92.0))
@@ -50,10 +55,12 @@ STOP_BOT_X = (9.0, 72.0, 89.0)   # 底部：后盖立柱顶到前壳底部托块
 #    角度全靠铰链摩擦。现在翻板铰轴上方加一段楔形尾巴，打开到 STOP_DEG 时尾巴斜面整面贴住凹槽底。
 FL_X0, FL_X1 = 27.5, 67.5        # 40 宽
 FL_Y0, FL_AX = 0.2, 38.8 + DY    # 翻板下沿 / 铰轴 Y（轴下移避开电池）
-FL_T = 2.0
-AX_Z = 1.6                       # 铰轴 Z（翻板 Z0.6~2.6）
-REC_D = 2.95                     # 凹槽深：翻板上表面以上留 0.35
-BOSS_T = 3.7                     # 支架区后盖局部加厚（凹槽底剩 0.75）
+FL_T = 1.6                       # v2j：2.0 → 1.6
+AX_Z = 1.6                       # 铰轴 Z（翻板外表面 = AX_Z-1 = Z0.6，和 Φ2 销下沿齐平，打印时都贴床；翻板 Z0.6~2.2）
+REC_D = 2.95                     # 铰轴段凹槽深：Φ2 销筒顶 Z2.6 以上留 0.35，限位尾巴也顶在这个面
+REC_B = 2.4                      # v2j：翻板本体段凹槽深（翻板上表面 Z2.2 以上留 0.2），前壳避让也只挖到这里
+REC_STEP = 1.6                   # 铰轴下方多远处由 REC_D 变浅到 REC_B
+BOSS_T = 4.2                     # 支架区后盖局部加厚 3.7 → 4.2（凹槽底：本体段 1.8、铰轴段 1.25；v2i 都是 0.75）
 STOP_DEG = 35.0                  # 打开限位角 → 整机后仰约 19°
 TAIL = 2.0                       # 限位尾巴伸过铰轴的长度（再长凹槽就碰电池 Y46.3）
 MOUTH_W = 1.7                    # 铰轴卡入开口宽（销 Φ2.0）
@@ -92,10 +99,10 @@ def front_shell():
     # Type-C 开口（左侧壁），外侧沉台让插头胶壳贴近
     yc, zc = 20.0 + DY, Z_PCB_BACK - 1.65
     # 左壁在 Type-C/充电灯处内侧补回 0.2（保持原壁厚，插头插入深度不变；离屏 X2.0 仍有 0.2）
-    body = body.union(rbox(CAV_X0 - 0.01, yc - 8.0, WALL, 31.0 + DY + 3.0, 4.1, Z_PCB_BACK + 0.5))   # Z 从 4.1 起，让开后盖加强沿（顶到 Z4.0）
+    body = body.union(rbox(CAV_X0 - 0.01, yc - 8.0, WALL, 31.0 + DY + 3.0, 4.1, Z_FRONT_IN + 0.01))   # Z 从 4.1 起，让开后盖加强沿（顶到 Z4.0）
     usb = cq.Workplane("YZ").workplane(offset=-1).center(yc, zc).rect(9.4, 3.8).extrude(WALL + 2).edges("|X").fillet(1.6)
     body = body.cut(usb)
-    sink = cq.Workplane("YZ").workplane(offset=-1).center(yc, zc).rect(12.8, 7.0).extrude(1.0 + 1.2).edges("|X").fillet(3.0)
+    sink = cq.Workplane("YZ").workplane(offset=-1).center(yc, zc).rect(12.8, 6.6).extrude(1.0 + WALL - USB_FLOOR).edges("|X").fillet(3.0)
     body = body.cut(sink)
     # 充电灯：左侧壁减薄到 0.6mm 透光
     led = cq.Workplane("YZ").workplane(offset=-1).center(31.0 + DY, Z_PCB_BACK - 0.6).circle(1.3).extrude(1.0 + 1.2)
@@ -132,8 +139,12 @@ def front_shell():
     for xc, hw in BOT_SNAPS:
         body = body.cut(rbox(xc - hw - 0.8, WALL - 0.5, xc + hw + 0.8, WALL + 0.01, 4.8, 6.0))
 
-    # v2i：底壁给翻板下端让位（翻板下沿与外框底面齐平），比凹槽再深 0.8 当指甲槽，方便扳开
-    body = body.cut(rbox(FL_X0 - 0.3, -1, FL_X1 + 0.3, WALL + 0.01, -1, REC_D + 0.8))
+    for yc, hw in SIDE_SNAPS:                  # v2j：左右壁卡扣槽
+        body = body.cut(rbox(CAV_X0 - 0.5, yc - hw - 0.8, CAV_X0 + 0.01, yc + hw + 0.8, 4.8, 6.0))
+        body = body.cut(rbox(CAV_X0 + CAV_W - 0.01, yc - hw - 0.8, CAV_X0 + CAV_W + 0.5, yc + hw + 0.8, 4.8, 6.0))
+
+    # v2i：底壁给翻板下端让位（翻板下沿与外框底面齐平）。v2j：只挖到凹槽同深，指甲槽改在翻板下沿中间
+    body = body.cut(rbox(FL_X0 - 0.3, -1, FL_X1 + 0.3, WALL + 0.01, -1, REC_B))
 
     # 正面下边框 Logo（下沉 0.4，打印时正面朝下）
     body = body.cut(logo(47.5, 6.6 + DY / 2, T - 0.4, T + 1))
@@ -191,10 +202,22 @@ def back_cover():
         x, y = 91.5 - px, PY0 - 39.5
         c = c.union(cq.Workplane("XY").workplane(offset=CV_T - 0.01).center(x, y).circle(1.5).extrude(Z_PCB_BACK - 0.3 - CV_T))   # v2h：留 0.3，只作后备
     # v2h：左右侧挡板夹住 PCB 两边（各留 0.2），高到 Z9.6（屏在 10.3 以上，碰不到屏）。
+    # v2j：中段只留两个侧卡扣之间的 Y53.6~66.4（其余只剩 2mm 宽的细柱，易断，去掉）
     # 让开 Type-C/充电灯及其内壁补厚（左 Y15.8~38.8）、传感器通风栅/麦克风孔（右 Y15~41）
-    for x0, x1, segs in ((CV_X0, 3.3, ((9.0, 15.8), (38.8, 81.5))), (91.7, CV_X1, ((9.0, 15.0), (41.0, 81.5)))):
+    for x0, x1, segs in ((CV_X0, 3.3, ((9.0, 15.8), (53.6, 66.4))), (91.7, CV_X1, ((9.0, 15.0), (53.6, 66.4)))):
         for y0, y1 in segs:
             c = c.union(rbox(x0, y0, x1, y1, CV_T - 0.01, 9.6))
+    # v2j：左右卡扣悬臂（截面同上下边），所在段的挡板和加强沿断开
+    for side in (-1, 1):
+        xw = CV_X0 if side < 0 else CV_X1             # 腔壁 X
+        xe, xi = xw - side * 0.3, xw - side * 1.3     # 悬臂外/内面
+        hb = GAP + 0.3 + BUMP_IN
+        for yc, hw in SIDE_SNAPS:
+            c = c.cut(rbox(min(xw + side, xw - side * 2.2), yc - hw - 1.2, max(xw + side, xw - side * 2.2), yc + hw + 1.2, CV_T, 10.0))
+            arm = rbox(min(xe, xi), yc - hw, max(xe, xi), yc + hw, CV_T - 0.01, 6.2)
+            pts = [(xe - side * 0.01, 4.85), (xe + side * hb, 5.15), (xe + side * hb, 5.35), (xe - side * 0.01, 5.95)]
+            bump = cq.Workplane("XZ").workplane(offset=-(yc + hw - 0.2)).polyline(pts).close().extrude(2 * hw - 0.4)
+            c = c.union(arm).union(bump)
     # v2h：Z 向硬限位。底部立柱 Φ3 顶到前壳底部托块下表面；顶部凸台顶到前壳顶壁挡块下表面
     for x in STOP_BOT_X:
         c = c.union(cq.Workplane("XY").workplane(offset=CV_T - 0.01).center(x, WALL + 3.7).circle(1.5).extrude(Z_PCB_BACK - CV_T + 0.01))
@@ -207,7 +230,8 @@ def back_cover():
     # 支架区加厚
     c = c.union(rbox(FL_X0 - 2.3, CV_Y0, FL_X1 + 2.3, FL_AX + 3.0, CV_T - 0.01, BOSS_T, 1.0))
     # 翻板凹槽（下端开口），上端要容下限位尾巴（打开时尾巴往 +Y 最多到 FL_AX+2.1）
-    c = c.cut(rbox(FL_X0 - 0.3, CV_Y0 - 1, FL_X1 + 0.3, FL_AX + TAIL + 0.4, -1, REC_D))
+    c = c.cut(rbox(FL_X0 - 0.3, CV_Y0 - 1, FL_X1 + 0.3, FL_AX + TAIL + 0.4, -1, REC_B))
+    c = c.cut(rbox(FL_X0 - 0.3, FL_AX - REC_STEP, FL_X1 + 0.3, FL_AX + TAIL + 0.4, -1, REC_D))
     # 铰轴孔 Φ2.2 + 从背面卡入的开口（比销细 0.3，导入段长约 0.9）
     for xs, xe in ((FL_X0 - 2.0, FL_X0 - 0.2), (FL_X1 + 0.2, FL_X1 + 2.0)):
         hole = cq.Workplane("YZ").workplane(offset=xs).center(FL_AX, AX_Z).circle(1.1).extrude(xe - xs)
@@ -230,7 +254,7 @@ def back_cover():
     ring_top = CV_T + SPK_T + 0.6
     ring = obround(20.0 + 0.5 + 2.0, 30.0 + 0.5 + 2.0, CV_T - 0.01, ring_top).cut(obround(20.5, 30.5, CV_T - 1, ring_top + 1))
     for yy in (sy0, sy1):
-        ring = ring.cut(rbox(scx - 2.5, yy - 3, scx + 2.5, yy + 3, CV_T, ring_top + 1))
+        ring = ring.cut(rbox(scx - SPK_WIRE / 2, yy - 3, scx + SPK_WIRE / 2, yy + 3, CV_T, ring_top + 1))
     c = c.union(ring)
     zl = CV_T + SPK_T + 0.05                          # 卡爪下表面：喇叭顶面上方 0.05
     for side in (-1, 1):
@@ -253,13 +277,13 @@ def back_cover():
 # ======================= 翻板支架 =======================
 def flap():
     import math
-    z0 = AX_Z - FL_T / 2              # 翻板背面 Z（v2i 下沉到 0.6）
+    z0 = AX_Z - 1.0                  # 翻板外表面 Z0.6
     f = rbox(FL_X0, FL_Y0, FL_X1, FL_AX, z0, z0 + FL_T)
     # 限位尾巴（铰轴上方 TAIL 长）：上表面是斜面 sin(θs)·u + cos(θs)·w = h，打开到 θs 时整面贴住凹槽底
     # （u = Y-FL_AX，w = Z-AX_Z，h = 凹槽底到轴 = REC_D-AX_Z；0~θs 之间尾巴上任一点都不超过 h，到 θs 正好碰上）
     th = math.radians(STOP_DEG)
     h = REC_D - AX_Z
-    u0 = (h - FL_T / 2 * math.cos(th)) / math.sin(th)          # 斜面与翻板上表面的交线
+    u0 = (h - 1.0 * math.cos(th)) / math.sin(th)          # 斜面与销筒顶高度的交线
     wt = (h - TAIL * math.sin(th)) / math.cos(th)               # 尾端斜面高度
     tail = (cq.Workplane("YZ").workplane(offset=FL_X0 + 0.5)
             .polyline([(FL_AX, AX_Z - 1), (FL_AX + TAIL, AX_Z - 1), (FL_AX + TAIL, AX_Z + wt),
@@ -270,8 +294,10 @@ def flap():
     # 销轴 Φ2.0 两侧各伸 1.6
     for xs in (FL_X0 - 1.6, FL_X1):
         f = f.union(cq.Workplane("YZ").workplane(offset=xs).center(FL_AX, AX_Z).circle(1.0).extrude(1.6))
-    # 下沿外侧倒角，方便指甲扳开
-    f = f.edges("|X and <Y and <Z").chamfer(0.9)
+    # 下沿外侧小倒角；内侧中间挖 16 宽、深 0.8 的指甲槽（前壳不再为指甲多挖）
+    f = f.edges("|X and <Y and <Z").chamfer(0.4)
+    xm = (FL_X0 + FL_X1) / 2
+    f = f.cut(rbox(xm - 8, FL_Y0 - 1, xm + 8, FL_Y0 + 1.8, z0 + FL_T - 0.8, z0 + FL_T + 1))
     # 外表面 Logo 浮雕（凸 0.4 → 改为下沉 0.4，翻板外表面朝下打印更平整）
     f = f.cut(logo((FL_X0 + FL_X1) / 2, 22.0 + DY / 2, z0 - 0.01, z0 + 0.4, s=10.0).mirror("YZ", ((FL_X0 + FL_X1) / 2, 0, 0)))
     return f
